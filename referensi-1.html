@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trip Bintang Pasifik Boat R4 — Sewa Speedboat Wisata Raja Ampat (Mockup)</title>
+<title>Sewa Speedboat Raja Ampat dari Waisai · Trip Bintang Pasifik Boat R4 (Mockup)</title>
 <meta name="description" content="Mockup referensi desain website Trip Bintang Pasifik Boat R4: sewa speedboat wisata Raja Ampat dengan pemesanan lewat WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -321,6 +321,9 @@ html.has-motion{scroll-behavior:auto}
 html.has-motion .hero{overflow:hidden}
 html.has-motion .hero-bg{top:-12%}
 
+.check small.hint{text-align:left;margin-top:8px}
+.sheet-foot p.sheet-help{font-size:.86rem;color:var(--deep);margin:0 0 14px}
+
 /* Responsive */
 @media (max-width:1020px){
   .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--sand);flex-direction:column;gap:0;padding:8px 20px 18px;border-bottom:1px solid var(--line)}
@@ -418,7 +421,7 @@ html.has-motion .hero-bg{top:-12%}
       <a href="#blog">Blog</a>
       <a href="#kontak" data-en="Contact">Kontak</a>
     </nav>
-    <div class="lang" role="group" aria-label="Bahasa">
+    <div class="lang" role="group" aria-label="Bahasa" data-aria-en="Language">
       <button class="on" data-lang="id">ID</button><button data-lang="en">EN</button>
     </div>
     <button class="btn btn-wa btn-sm" data-wa><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book on WhatsApp">Pesan via WhatsApp</span></button>
@@ -439,7 +442,7 @@ html.has-motion .hero-bg{top:-12%}
         <p class="sub" data-en="Pick a route to Wayag, Piaynemo, Arborek or Misool. See the price per boat and the travel time, then send one WhatsApp message to the boat owner.">Pilih rute ke Wayag, Piaynemo, Arborek, atau Misool. Lihat harga per boat dan waktu tempuhnya, lalu kirim satu pesan WhatsApp ke pemilik boat.</p>
         <div class="hero-cta">
           <button class="btn btn-wa" data-wa><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book on WhatsApp">Pesan via WhatsApp</span></button>
-          <a class="btn btn-ghost" href="#paket" data-en="See routes &amp; prices">Lihat rute &amp; harga</a>
+          <a class="btn btn-ghost" href="#paket" data-en="See packages &amp; prices">Lihat paket &amp; harga</a>
         </div>
         <p class="hero-note"><span class="dot"></span><span data-en="Your chat goes straight to the boat owner.">Chat Anda masuk langsung ke pemilik boat.</span></p>
       </div>
@@ -460,7 +463,7 @@ html.has-motion .hero-bg{top:-12%}
         <div class="row2">
           <label class="field"><span data-en="Date">Tanggal</span><input type="date" id="f-tgl"></label>
           <div class="field"><span data-en="Passengers">Penumpang</span>
-            <div class="stepper"><button type="button" data-step="-1" aria-label="Kurangi">−</button><output id="f-org">4</output><button type="button" data-step="1" aria-label="Tambah">+</button></div>
+            <div class="stepper"><button type="button" data-step="-1" aria-label="Kurangi penumpang" data-aria-en="Fewer passengers">−</button><output id="f-org">4</output><button type="button" data-step="1" aria-label="Tambah penumpang" data-aria-en="More passengers">+</button></div>
           </div>
         </div>
         <div class="field"><span data-en="Pick-up point">Titik jemput</span>
@@ -469,8 +472,9 @@ html.has-motion .hero-bg{top:-12%}
             <button type="button" class="chip">Sorong</button>
             <button type="button" class="chip">Homestay / Resort</button>
           </div>
+          <small class="hint" data-en="Waisai is where the ferry from Sorong arrives.">Waisai adalah pelabuhan tiba feri dari Sorong.</small>
         </div>
-        <button class="btn btn-wa btn-block" type="submit"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Check via WhatsApp">Cek via WhatsApp</span></button>
+        <button class="btn btn-wa btn-block" type="submit"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Check availability on WhatsApp">Cek ketersediaan via WhatsApp</span></button>
         <small data-en="No payment on the website. Price and schedule are confirmed by chat.">Tanpa pembayaran di website. Harga dan jadwal dikonfirmasi lewat chat.</small>
       </form>
     </div>
@@ -505,7 +509,7 @@ html.has-motion .hero-bg{top:-12%}
   <div class="wrap">
     <div class="head rv">
       <div>
-        <h2 data-en="See the price and travel time of every route before you leave.">Lihat harga dan waktu tempuh setiap rute sebelum berangkat.</h2>
+        <h2 data-en="See the price and travel time of every package before you leave.">Lihat harga dan waktu tempuh setiap paket sebelum berangkat.</h2>
       </div>
       <div class="chips" id="filter">
         <button class="chip on" data-f="all" data-en="All">Semua</button>
@@ -523,8 +527,8 @@ html.has-motion .hero-bg{top:-12%}
           <p data-en="Climb to the karst viewpoint, stop at the star-shaped lagoon, then snorkel on the way back.">Naik ke titik pandang gugusan karst, mampir ke laguna berbentuk bintang, lalu snorkeling dalam perjalanan pulang.</p>
           <div class="meta"><span><svg class="icon s"><use href="#i-clock"/></svg><span data-en="±2 hrs from Waisai">±2 jam dari Waisai</span></span><span><svg class="icon s"><use href="#i-users"/></svg><span data-en="Up to 10 people">Maks. 10 orang</span></span></div>
           <div class="card-foot">
-            <div class="price"><small data-en="From">Mulai dari</small><b>Rp8 jt</b> <i data-en="/ boat">/ boat</i></div>
-            <button class="btn btn-wa btn-sm" data-wa="Piaynemo &amp; Telaga Bintang"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book">Pesan</span></button>
+            <div class="price"><small data-en="From">Mulai dari</small><b data-en="Rp8 million">Rp8 jt</b> <i data-en="/ boat">/ boat</i></div>
+            <button class="btn btn-wa btn-sm" data-wa="Piaynemo &amp; Telaga Bintang"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book package">Pesan paket</span></button>
           </div>
         </div>
       </article>
@@ -536,8 +540,8 @@ html.has-motion .hero-bg{top:-12%}
           <p data-en="A full day out to the icon of Raja Ampat. From the summit you look down on the karst maze that became the face of these islands.">Sehari penuh menuju ikon Raja Ampat. Dari puncaknya Anda melihat gugusan karst yang menjadi wajah kepulauan ini.</p>
           <div class="meta"><span><svg class="icon s"><use href="#i-clock"/></svg><span data-en="±3.5–4 hrs from Waisai">±3,5–4 jam dari Waisai</span></span><span><svg class="icon s"><use href="#i-users"/></svg><span data-en="Up to 10 people">Maks. 10 orang</span></span></div>
           <div class="card-foot">
-            <div class="price"><small data-en="From">Mulai dari</small><b>Rp13 jt</b> <i data-en="/ boat">/ boat</i></div>
-            <button class="btn btn-wa btn-sm" data-wa="Wayag Full Day"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book">Pesan</span></button>
+            <div class="price"><small data-en="From">Mulai dari</small><b data-en="Rp13 million">Rp13 jt</b> <i data-en="/ boat">/ boat</i></div>
+            <button class="btn btn-wa btn-sm" data-wa="Wayag Full Day"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book package">Pesan paket</span></button>
           </div>
         </div>
       </article>
@@ -549,8 +553,8 @@ html.has-motion .hero-bg{top:-12%}
           <p data-en="Walk through Arborek village, snorkel off its jetty, and get a chance to see manta rays.">Berjalan di kampung wisata Arborek, snorkeling dari dermaganya, dan berpeluang melihat pari manta.</p>
           <div class="meta"><span><svg class="icon s"><use href="#i-clock"/></svg><span data-en="±1 hr from Waisai">±1 jam dari Waisai</span></span><span><svg class="icon s"><use href="#i-users"/></svg><span data-en="Up to 10 people">Maks. 10 orang</span></span></div>
           <div class="card-foot">
-            <div class="price"><small data-en="From">Mulai dari</small><b>Rp4,5 jt</b> <i data-en="/ boat">/ boat</i></div>
-            <button class="btn btn-wa btn-sm" data-wa="Arborek &amp; Manta"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book">Pesan</span></button>
+            <div class="price"><small data-en="From">Mulai dari</small><b data-en="Rp4.5 million">Rp4,5 jt</b> <i data-en="/ boat">/ boat</i></div>
+            <button class="btn btn-wa btn-sm" data-wa="Arborek &amp; Manta"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book package">Pesan paket</span></button>
           </div>
         </div>
       </article>
@@ -562,8 +566,8 @@ html.has-motion .hero-bg{top:-12%}
           <p data-en="Glide through calm green water between karst cliffs, then stop at a sandbank when the tide is out.">Menyusuri air hijau yang tenang di antara tebing karst, lalu singgah di gosong pasir saat laut surut.</p>
           <div class="meta"><span><svg class="icon s"><use href="#i-clock"/></svg><span data-en="±1 hr from Waisai">±1 jam dari Waisai</span></span><span><svg class="icon s"><use href="#i-users"/></svg><span data-en="Up to 8 people">Maks. 8 orang</span></span></div>
           <div class="card-foot">
-            <div class="price"><small data-en="From">Mulai dari</small><b>Rp3,5 jt</b> <i data-en="/ boat">/ boat</i></div>
-            <button class="btn btn-wa btn-sm" data-wa="Teluk Kabui &amp; Pasir Timbul"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book">Pesan</span></button>
+            <div class="price"><small data-en="From">Mulai dari</small><b data-en="Rp3.5 million">Rp3,5 jt</b> <i data-en="/ boat">/ boat</i></div>
+            <button class="btn btn-wa btn-sm" data-wa="Teluk Kabui &amp; Pasir Timbul"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book package">Pesan paket</span></button>
           </div>
         </div>
       </article>
@@ -576,7 +580,7 @@ html.has-motion .hero-bg{top:-12%}
           <div class="meta"><span><svg class="icon s"><use href="#i-pin"/></svg><span data-en="South, separate from Waigeo">Selatan, terpisah dari Waigeo</span></span><span><svg class="icon s"><use href="#i-users"/></svg><span data-en="Up to 8 people">Maks. 8 orang</span></span></div>
           <div class="card-foot">
             <div class="price"><small data-en="Price">Harga</small><b data-en="By route">Sesuai rute</b></div>
-            <button class="btn btn-wa btn-sm" data-wa="Misool"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Ask">Tanya</span></button>
+            <button class="btn btn-wa btn-sm" data-wa="Misool"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Ask the price">Tanya harga</span></button>
           </div>
         </div>
       </article>
@@ -588,8 +592,8 @@ html.has-motion .hero-bg{top:-12%}
           <p data-en="Picked up in Sorong and taken to Waisai on your own boat. Timing is arranged by chat.">Dijemput di Sorong dan diantar ke Waisai dengan boat sendiri. Jadwal diatur lewat chat.</p>
           <div class="meta"><span><svg class="icon s"><use href="#i-clock"/></svg><span data-en="Timing by chat">Jadwal lewat chat</span></span><span><svg class="icon s"><use href="#i-users"/></svg><span data-en="Up to 12 people">Maks. 12 orang</span></span></div>
           <div class="card-foot">
-            <div class="price"><small data-en="From">Mulai dari</small><b>Rp2,5 jt</b> <i data-en="/ trip">/ trip</i></div>
-            <button class="btn btn-wa btn-sm" data-wa="Transfer Sorong – Waisai"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book">Pesan</span></button>
+            <div class="price"><small data-en="From">Mulai dari</small><b data-en="Rp2.5 million">Rp2,5 jt</b> <i data-en="/ trip">/ trip</i></div>
+            <button class="btn btn-wa btn-sm" data-wa="Transfer Sorong – Waisai"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book package">Pesan paket</span></button>
           </div>
         </div>
       </article>
@@ -620,7 +624,7 @@ html.has-motion .hero-bg{top:-12%}
           <p data-en="For long routes such as Wayag.">Untuk rute jauh seperti Wayag.</p>
           <div class="specs">
             <div><small data-en="Capacity">Kapasitas</small><b data-en="10 pax">10 orang</b></div>
-            <div><small data-en="Engine">Mesin</small><b>2 × 200 PK</b></div>
+            <div><small data-en="Engine">Mesin</small><b data-en="2 × 200 HP">2 × 200 PK</b></div>
             <div><small data-en="Best for">Cocok untuk</small><b>Wayag</b></div>
           </div>
           <button class="btn btn-ghost btn-sm" data-wa="Boat Bintang Pasifik 01" data-en="Ask about this boat">Tanya boat ini</button>
@@ -633,7 +637,7 @@ html.has-motion .hero-bg{top:-12%}
           <p data-en="For day trips to Piaynemo and Arborek.">Untuk trip harian ke Piaynemo dan Arborek.</p>
           <div class="specs">
             <div><small data-en="Capacity">Kapasitas</small><b data-en="8 pax">8 orang</b></div>
-            <div><small data-en="Engine">Mesin</small><b>2 × 100 PK</b></div>
+            <div><small data-en="Engine">Mesin</small><b data-en="2 × 100 HP">2 × 100 PK</b></div>
             <div><small data-en="Best for">Cocok untuk</small><b>Piaynemo</b></div>
           </div>
           <button class="btn btn-ghost btn-sm" data-wa="Boat Bintang Pasifik 02" data-en="Ask about this boat">Tanya boat ini</button>
@@ -646,7 +650,7 @@ html.has-motion .hero-bg{top:-12%}
           <p data-en="For larger groups and the Sorong–Waisai transfer.">Untuk rombongan besar dan transfer Sorong–Waisai.</p>
           <div class="specs">
             <div><small data-en="Capacity">Kapasitas</small><b data-en="12 pax">12 orang</b></div>
-            <div><small data-en="Engine">Mesin</small><b>2 × 85 PK</b></div>
+            <div><small data-en="Engine">Mesin</small><b data-en="2 × 85 HP">2 × 85 PK</b></div>
             <div><small data-en="Best for">Cocok untuk</small><b>Transfer</b></div>
           </div>
           <button class="btn btn-ghost btn-sm" data-wa="Boat Bintang Pasifik 03" data-en="Ask about this boat">Tanya boat ini</button>
@@ -663,7 +667,7 @@ html.has-motion .hero-bg{top:-12%}
       <div>
         <h2 data-en="Five places you came all this way for.">Lima tempat yang membuat Anda datang sejauh ini.</h2>
       </div>
-      <div class="arrows"><button id="prev" aria-label="Sebelumnya"><svg class="icon s" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button><button id="next" aria-label="Berikutnya"><svg class="icon s"><use href="#i-arrow"/></svg></button></div>
+      <div class="arrows"><button id="prev" aria-label="Destinasi sebelumnya" data-aria-en="Previous destination"><svg class="icon s" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button><button id="next" aria-label="Destinasi berikutnya" data-aria-en="Next destination"><svg class="icon s"><use href="#i-arrow"/></svg></button></div>
     </div>
   </div>
   <div class="rail" id="rail">
@@ -729,7 +733,7 @@ html.has-motion .hero-bg{top:-12%}
       <div>
         <h2 data-en="What a day on the boat looks like.">Seperti inilah sehari di atas boat.</h2>
       </div>
-      <a class="btn btn-line" href="#galeri"><span data-en="All photos &amp; videos">Semua foto &amp; video</span><svg class="icon s"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line" href="#galeri"><span data-en="See all photos &amp; videos">Lihat semua foto &amp; video</span><svg class="icon s"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="mosaic rv">
       <figure class="ph"><img data-img="photo-1771533679982-74c199b18030" data-w="1600" alt=""><figcaption>Piaynemo</figcaption></figure>
@@ -798,7 +802,7 @@ html.has-motion .hero-bg{top:-12%}
       <div>
         <h2 data-en="Plan your trip with our guides.">Rencanakan perjalanan dengan panduan kami.</h2>
       </div>
-      <a class="btn btn-line" href="#blog"><span data-en="All articles">Semua artikel</span><svg class="icon s"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line" href="#blog"><span data-en="Read all guides">Baca semua panduan</span><svg class="icon s"><use href="#i-arrow"/></svg></a>
     </div>
     <div class="grid3">
       <a class="post rv" href="#blog"><div class="ph"><img data-img="photo-1703769605314-18648cfc3428" alt=""></div><small data-en="Route guide">Panduan rute</small><h3 data-en="A speedboat trip to Wayag and Piaynemo">Trip ke Wayag dan Piaynemo dengan speedboat</h3><p data-en="Travel time, the best hour to climb, and what to pack.">Waktu tempuh, jam terbaik mendaki, dan yang perlu dibawa.</p><span class="more"><span data-en="Read">Baca</span><svg class="icon s"><use href="#i-arrow"/></svg></span></a>
@@ -830,7 +834,7 @@ html.has-motion .hero-bg{top:-12%}
       <div>
         <a href="#top" class="logo"><span class="logo-mark"><svg><use href="#i-star"/></svg></span><span>Bintang Pasifik<small>Boat R4 · Raja Ampat</small></span></a>
         <p style="margin-top:18px;max-width:34ch" data-en="Speedboat charter for Raja Ampat, departing from Waisai.">Sewa speedboat wisata Raja Ampat, berangkat dari Waisai.</p>
-        <div class="socials"><a href="#kontak">IG</a><a href="#kontak">TT</a><a href="#kontak">FB</a></div>
+        <div class="socials"><a href="#kontak" aria-label="Instagram" title="Instagram">IG</a><a href="#kontak" aria-label="TikTok" title="TikTok">TT</a><a href="#kontak" aria-label="Facebook" title="Facebook">FB</a></div>
       </div>
       <div>
         <h4 data-en="Explore">Jelajahi</h4>
@@ -851,15 +855,16 @@ html.has-motion .hero-bg{top:-12%}
   </div>
 </footer>
 
-<button class="fab" data-wa aria-label="WhatsApp"><svg class="icon"><use href="#i-wa"/></svg></button>
-<div class="mbar"><a class="btn btn-line" href="#paket" data-en="Packages">Paket</a><button class="btn btn-wa" data-wa><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book on WhatsApp">Pesan via WhatsApp</span></button></div>
+<button class="fab" data-wa aria-label="Pesan via WhatsApp" data-aria-en="Book on WhatsApp"><svg class="icon"><use href="#i-wa"/></svg></button>
+<div class="mbar"><a class="btn btn-line" href="#paket" data-en="See packages">Lihat paket</a><button class="btn btn-wa" data-wa><svg class="icon"><use href="#i-wa"/></svg><span data-en="Book on WhatsApp">Pesan via WhatsApp</span></button></div>
 
 <!-- WhatsApp preview modal -->
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Pratinjau pesan WhatsApp">
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Pratinjau pesan WhatsApp" data-aria-en="WhatsApp message preview">
   <div class="sheet">
-    <div class="wa-top"><span class="wa-av"><svg><use href="#i-star"/></svg></span><div><b>Trip Bintang Pasifik Boat R4</b><small data-en="Message preview">Pratinjau pesan</small></div><button id="close" aria-label="Tutup">×</button></div>
+    <div class="wa-top"><span class="wa-av"><svg><use href="#i-star"/></svg></span><div><b>Trip Bintang Pasifik Boat R4</b><small data-en="Message preview">Pratinjau pesan</small></div><button id="close" aria-label="Tutup pratinjau" data-aria-en="Close preview">×</button></div>
     <div class="wa-chat" style="background-color:#efe7dd"><div class="bub out"><span id="msg"></span><time id="msg-time"></time></div></div>
     <div class="sheet-foot">
+      <p class="sheet-help" id="sheet-help"></p>
       <button class="btn btn-wa btn-block" id="send"><svg class="icon"><use href="#i-wa"/></svg><span data-en="Open WhatsApp">Buka WhatsApp</span></button>
       <p id="demo-note" data-en="Demo: on the live site this button opens WhatsApp to the client's number with this message already typed.">Demo: di website asli, tombol ini langsung membuka WhatsApp ke nomor klien dengan pesan ini sudah terketik.</p>
     </div>
@@ -915,13 +920,27 @@ $$('img[data-img]').forEach(i=>{
 /* Language toggle */
 let lang='id';
 $$('[data-en]').forEach(el=>el.dataset.id=el.innerHTML);
+
+/* Screen-reader labels follow the language too */
+$$('[data-aria-en]').forEach(el=>el.dataset.ariaId=el.getAttribute('aria-label'));
+function applyAria(){ $$('[data-aria-en]').forEach(el=>el.setAttribute('aria-label',lang==='en'?el.dataset.ariaEn:el.dataset.ariaId)); }
+
+/* Facts are formatted per language: 1.615 in Indonesian, 1,615 in English */
+const FACTS=[[75,'%+'],[1615,''],[2000,'+'],[2,'']];
+const fmtNum=v=>Math.round(v).toLocaleString(lang==='en'?'en-US':'id-ID');
+function renderFacts(){ $$('.stat b').forEach((b,i)=>b.textContent=fmtNum(FACTS[i][0])+FACTS[i][1]); }
+
+/* Booking buttons name what they book, for screen readers */
+function labelWA(){ $$('[data-wa]').forEach(b=>{ if(b.dataset.wa) b.setAttribute('aria-label',b.textContent.trim()+': '+b.dataset.wa); }); }
 function setLang(l){
   lang=l; document.documentElement.lang=l;
   $$('[data-en]').forEach(el=>{ el.innerHTML=l==='en'?el.dataset.en:el.dataset.id; if(motion&&el.dataset.sp) split(el); });
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  applyAria(); labelWA(); renderFacts();
   if(motion) ScrollTrigger.refresh();
 }
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+labelWA();
 
 /* Phone: the bottom bar appears once the hero buttons are out of view, so the action is never doubled */
 if('IntersectionObserver' in window){
@@ -945,11 +964,20 @@ function fmtDate(v){
   return new Date(v+'T00:00').toLocaleDateString(lang==='en'?'en-GB':'id-ID',{day:'numeric',month:'long',year:'numeric'});
 }
 function openWA(paket){
-  const p=paket||$('#f-paket').value, n=org.value, j=$('#f-jemput .on').textContent, d=fmtDate(tgl.value);
-  $('#msg').innerHTML = lang==='en'
-    ? `Hello Trip Bintang Pasifik Boat R4, I'm interested in the <b>${p}</b> package for <b>${d}</b>, <b>${n} passengers</b>. Pick-up: ${j}. Please confirm availability.`
-    : `Halo Trip Bintang Pasifik Boat R4, saya tertarik paket <b>${p}</b> untuk tanggal <b>${d}</b>, jumlah penumpang <b>${n} orang</b>. Titik jemput: ${j}. Mohon info ketersediaan.`;
-  $('#msg-time').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  const raw=paket||$('#f-paket').value, n=+org.value, has=!!tgl.value, d=fmtDate(tgl.value), en=lang==='en';
+  const isBoat=/^Boat /.test(raw), name=isBoat?raw.slice(5):raw;
+  const pick=$('#f-jemput .on').textContent;
+  const j=/^Homestay/.test(pick)?(en?"my homestay/resort (I'll send the name in chat)":'homestay/resort saya (namanya saya kirim di chat)'):pick;
+  /* The message reads naturally whether or not a date was picked */
+  $('#msg').innerHTML = en
+    ? `Hello Trip Bintang Pasifik Boat R4, `+(isBoat?`I'd like to book the boat <b>${name}</b>`:`I'm interested in the <b>${name}</b> package`)
+      +(has?` on <b>${d}</b>`:'')+` for <b>${n} ${n===1?'passenger':'passengers'}</b>.`+(has?'':" I haven't set a date yet.")+` Pick-up: ${j}. Please confirm availability.`
+    : `Halo Trip Bintang Pasifik Boat R4, `+(isBoat?`saya ingin memakai boat <b>${name}</b>`:`saya tertarik paket <b>${name}</b>`)
+      +(has?` untuk tanggal <b>${d}</b>`:'')+`, jumlah penumpang <b>${n} orang</b>.`+(has?'':' Tanggalnya belum saya tentukan.')+` Titik jemput: ${j}. Mohon info ketersediaan.`;
+  $('#sheet-help').textContent = has
+    ? (en?'You can still edit this message in WhatsApp before sending it.':'Pesan ini masih bisa Anda ubah di WhatsApp sebelum dikirim.')
+    : (en?'No date yet. Close this preview to pick one, or write it in the chat.':'Tanggal belum diisi. Tutup pratinjau ini untuk memilihnya, atau tulis langsung di chat.');
+  $('#msg-time').textContent=new Date().toLocaleTimeString(en?'en-GB':'id-ID',{hour:'2-digit',minute:'2-digit'});
   $('#modal').classList.add('open'); if(lenis) lenis.stop();
 }
 function closeWA(){ $('#modal').classList.remove('open'); if(lenis) lenis.start(); }
@@ -1040,11 +1068,10 @@ if(!motion){
 
   /* --- Facts: cards arrive, numbers count up --- */
   const sg=$('.stat-grid'); sg.classList.remove('rv');
-  const facts=[[75,'%+'],[1615,''],[2000,'+'],[2,'']];
   gsap.timeline({scrollTrigger:{trigger:sg,start:'top 85%',once:true}})
     .from(sg.children,{y:40,autoAlpha:0,scale:.94,duration:.95,ease:E,stagger:.09})
     .add(()=>$$('.stat b',sg).forEach((b,i)=>{ const o={v:0};
-      gsap.to(o,{v:facts[i][0],duration:1.7,ease:'power3.out',onUpdate(){b.textContent=Math.round(o.v).toLocaleString('id-ID')+facts[i][1]}}); }),.15);
+      gsap.to(o,{v:FACTS[i][0],duration:1.7,ease:'power3.out',onUpdate(){b.textContent=fmtNum(o.v)+FACTS[i][1]}}); }),.15);
 
   /* --- Phone: tilts into place, then the chat plays out --- */
   const phone=$('.phone'); phone.classList.remove('rv');

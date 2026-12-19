@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trip Bintang Pasifik Boat R4 — Referensi 2 (Mockup)</title>
+<title>Sewa Speedboat Raja Ampat dari Waisai · Trip Bintang Pasifik Boat R4 (Mockup 2)</title>
 <meta name="description" content="Mockup referensi desain 2 untuk website Trip Bintang Pasifik Boat R4: sewa speedboat wisata Raja Ampat dengan pemesanan lewat WhatsApp.">
 <script>document.documentElement.classList.add('js')</script>
 <!-- Font dan pustaka animasi disimpan lokal di ./vendor supaya halaman berjalan tanpa internet -->
@@ -136,6 +136,7 @@ html.has-motion [data-split],html.has-motion [data-rise],html.has-motion [data-s
 .rt-name{font-weight:600;font-stretch:108%;font-size:clamp(1.5rem,3.5vw,3.3rem);letter-spacing:-.04em;line-height:1;transition:transform .6s var(--ease)}
 .rt-h:hover .rt-name{transform:translateX(14px)}
 .rt-p{font-weight:600;font-size:clamp(1.05rem,1.7vw,1.55rem);letter-spacing:-.02em;white-space:nowrap}
+.rt-p small{display:block;margin-bottom:2px}
 .rt-x{font-family:var(--mono);font-size:1.5rem;line-height:1;justify-self:end;transition:transform .5s var(--ease)}
 .rt.open .rt-x{transform:rotate(45deg);color:var(--go)}
 .rt-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s var(--ease)}
@@ -206,6 +207,7 @@ input.ml{width:7.2em}
 .wa-foot{padding:0 16px 16px}
 .wa-foot .go{width:100%;justify-content:center}
 .wa-foot p{margin-top:12px;color:var(--mute);text-transform:none;letter-spacing:0;font-size:.74rem}
+.wa-foot p.help{color:var(--ink)}
 .wa-foot p.hit{color:var(--ink);font-weight:500}
 
 /* 06 Safety */
@@ -373,7 +375,7 @@ html.has-motion.fine .cur{display:grid}
 
 <header class="nav">
   <a href="#top" class="logo">Bintang Pasifik<sup>R4</sup></a>
-  <nav class="links mono" aria-label="Utama">
+  <nav class="links mono" aria-label="Utama" data-aria-en="Main">
     <a href="#rute" data-en="Routes">Rute</a>
     <a href="#destinasi" data-en="Destinations">Destinasi</a>
     <a href="#armada" data-en="Fleet">Armada</a>
@@ -381,8 +383,8 @@ html.has-motion.fine .cur{display:grid}
     <a href="#info" data-en="Travel info">Info</a>
     <a href="#jurnal" data-en="Journal">Jurnal</a>
   </nav>
-  <div class="lang mono" role="group" aria-label="Bahasa"><button class="on" data-lang="id">ID</button><span aria-hidden="true">/</span><button data-lang="en">EN</button></div>
-  <a href="#pesan" class="go sm" data-book=""><svg><use href="#wa"/></svg><span data-en="Book">Pesan</span></a>
+  <div class="lang mono" role="group" aria-label="Bahasa" data-aria-en="Language"><button class="on" data-lang="id">ID</button><span aria-hidden="true">/</span><button data-lang="en">EN</button></div>
+  <a href="#pesan" class="go sm" data-book=""><svg><use href="#wa"/></svg><span data-en="Book a boat">Pesan boat</span></a>
   <button class="menu-b mono" id="menub" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
 
@@ -410,17 +412,17 @@ html.has-motion.fine .cur{display:grid}
         <p class="say" data-in data-en="See Raja Ampat from the water. Your boat leaves from Waisai.">Lihat Raja Ampat dari atas air. Boat Anda berangkat dari Waisai.</p>
         <div class="hero-cta" data-in>
           <a href="#pesan" class="go" data-book="" data-mag><svg><use href="#wa"/></svg><span data-en="Book on WhatsApp">Pesan via WhatsApp</span><span class="ar" aria-hidden="true">→</span></a>
-          <a href="#rute" class="tx"><span data-en="Routes &amp; prices">Rute &amp; harga</span><span aria-hidden="true">↓</span></a>
+          <a href="#rute" class="tx"><span data-en="See routes &amp; prices">Lihat rute &amp; harga</span><span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <dl class="hero-data mono" data-in>
         <div><dt data-en="Home jetty">Pangkalan</dt><dd>Waisai · 0°25′S 130°49′E</dd></div>
-        <div><dt data-en="Booking">Pesan</dt><dd data-en="Direct to the owner">Langsung ke pemilik</dd></div>
+        <div><dt data-en="Booking">Pemesanan</dt><dd data-en="Direct to the owner">Langsung ke pemilik</dd></div>
         <div><dt data-en="Price">Harga</dt><dd>Per boat</dd></div>
         <div><dt data-en="Language">Bahasa</dt><dd>Indonesia · English</dd></div>
       </dl>
     </div>
-    <h1 class="mega" aria-label="Sewa speedboat wisata Raja Ampat"><span class="mw" aria-hidden="true">Raja</span> <span class="mw" aria-hidden="true">Ampat</span></h1>
+    <h1 class="mega" aria-label="Sewa speedboat wisata Raja Ampat" data-aria-en="Raja Ampat speedboat charter"><span class="mw" aria-hidden="true">Raja</span> <span class="mw" aria-hidden="true">Ampat</span></h1>
   </div>
 </section>
 
@@ -465,7 +467,7 @@ html.has-motion.fine .cur{display:grid}
       <button class="rt-h" aria-expanded="false" data-cur="+">
         <span class="mono mute">01</span><span class="rt-name">Piaynemo &amp; Telaga Bintang</span>
         <span class="mono rt-d" data-en="± 2 hrs from Waisai">± 2 jam dari Waisai</span><span class="mono rt-c" data-en="Up to 10 pax">Maks. 10 orang</span>
-        <span class="rt-p">Rp8 jt</span><span class="rt-x" aria-hidden="true">+</span>
+        <span class="rt-p"><small class="mono mute" data-en="from">mulai</small><span data-en="Rp8 million">Rp8 jt</span></span><span class="rt-x" aria-hidden="true">+</span>
       </button>
       <div class="rt-more"><div class="rt-in"><div class="rt-body">
         <figure class="ph"><img data-img="photo-1702664045144-8c97b3034d26" alt="Laguna dan pulau karst Piaynemo dari udara"></figure>
@@ -478,7 +480,7 @@ html.has-motion.fine .cur{display:grid}
       <button class="rt-h" aria-expanded="false" data-cur="+">
         <span class="mono mute">02</span><span class="rt-name">Wayag Full Day</span>
         <span class="mono rt-d" data-en="± 3.5–4 hrs from Waisai">± 3,5–4 jam dari Waisai</span><span class="mono rt-c" data-en="Up to 10 pax">Maks. 10 orang</span>
-        <span class="rt-p">Rp13 jt</span><span class="rt-x" aria-hidden="true">+</span>
+        <span class="rt-p"><small class="mono mute" data-en="from">mulai</small><span data-en="Rp13 million">Rp13 jt</span></span><span class="rt-x" aria-hidden="true">+</span>
       </button>
       <div class="rt-more"><div class="rt-in"><div class="rt-body">
         <figure class="ph"><img data-img="photo-1703769605314-18648cfc3428" alt="Gugusan pulau kecil Wayag"></figure>
@@ -491,7 +493,7 @@ html.has-motion.fine .cur{display:grid}
       <button class="rt-h" aria-expanded="false" data-cur="+">
         <span class="mono mute">03</span><span class="rt-name">Arborek &amp; Manta</span>
         <span class="mono rt-d" data-en="± 1 hr from Waisai">± 1 jam dari Waisai</span><span class="mono rt-c" data-en="Up to 10 pax">Maks. 10 orang</span>
-        <span class="rt-p">Rp4,5 jt</span><span class="rt-x" aria-hidden="true">+</span>
+        <span class="rt-p"><small class="mono mute" data-en="from">mulai</small><span data-en="Rp4.5 million">Rp4,5 jt</span></span><span class="rt-x" aria-hidden="true">+</span>
       </button>
       <div class="rt-more"><div class="rt-in"><div class="rt-body">
         <figure class="ph"><img data-img="photo-1544552866-fef1d68c69b5" alt="Pari manta berenang di laut biru"></figure>
@@ -504,7 +506,7 @@ html.has-motion.fine .cur{display:grid}
       <button class="rt-h" aria-expanded="false" data-cur="+">
         <span class="mono mute">04</span><span class="rt-name">Teluk Kabui &amp; Pasir Timbul</span>
         <span class="mono rt-d" data-en="± 1 hr from Waisai">± 1 jam dari Waisai</span><span class="mono rt-c" data-en="Up to 8 pax">Maks. 8 orang</span>
-        <span class="rt-p">Rp3,5 jt</span><span class="rt-x" aria-hidden="true">+</span>
+        <span class="rt-p"><small class="mono mute" data-en="from">mulai</small><span data-en="Rp3.5 million">Rp3,5 jt</span></span><span class="rt-x" aria-hidden="true">+</span>
       </button>
       <div class="rt-more"><div class="rt-in"><div class="rt-body">
         <figure class="ph"><img data-img="photo-1703769605314-502c031fe751" alt="Air hijau di antara tebing karst"></figure>
@@ -530,7 +532,7 @@ html.has-motion.fine .cur{display:grid}
       <button class="rt-h" aria-expanded="false" data-cur="+">
         <span class="mono mute">06</span><span class="rt-name">Transfer Sorong – Waisai</span>
         <span class="mono rt-d" data-en="Timing by chat">Jadwal lewat chat</span><span class="mono rt-c" data-en="Up to 12 pax">Maks. 12 orang</span>
-        <span class="rt-p">Rp2,5 jt</span><span class="rt-x" aria-hidden="true">+</span>
+        <span class="rt-p"><small class="mono mute" data-en="from">mulai</small><span data-en="Rp2.5 million">Rp2,5 jt</span></span><span class="rt-x" aria-hidden="true">+</span>
       </button>
       <div class="rt-more"><div class="rt-in"><div class="rt-body">
         <figure class="ph"><img data-img="photo-1779296386025-08e9255afc08" alt="Speedboat melaju di laut biru jernih"></figure>
@@ -591,7 +593,7 @@ html.has-motion.fine .cur{display:grid}
       <div><span class="mono mute">Unit 01</span><h3 class="xl">Bintang Pasifik 01</h3><p data-en="For long routes such as Wayag.">Untuk rute jauh seperti Wayag.</p></div>
       <dl class="spec">
         <div><dt class="mono" data-en="Capacity">Kapasitas</dt><dd data-en="10 passengers">10 orang</dd></div>
-        <div><dt class="mono" data-en="Engine">Mesin</dt><dd>2 × 200 PK</dd></div>
+        <div><dt class="mono" data-en="Engine">Mesin</dt><dd data-en="2 × 200 HP">2 × 200 PK</dd></div>
         <div><dt class="mono" data-en="Best for">Cocok untuk</dt><dd>Wayag</dd></div>
       </dl>
     </div>
@@ -602,7 +604,7 @@ html.has-motion.fine .cur{display:grid}
       <div><span class="mono mute">Unit 02</span><h3 class="xl">Bintang Pasifik 02</h3><p data-en="For day trips to Piaynemo and Arborek.">Untuk trip harian ke Piaynemo dan Arborek.</p></div>
       <dl class="spec">
         <div><dt class="mono" data-en="Capacity">Kapasitas</dt><dd data-en="8 passengers">8 orang</dd></div>
-        <div><dt class="mono" data-en="Engine">Mesin</dt><dd>2 × 100 PK</dd></div>
+        <div><dt class="mono" data-en="Engine">Mesin</dt><dd data-en="2 × 100 HP">2 × 100 PK</dd></div>
         <div><dt class="mono" data-en="Best for">Cocok untuk</dt><dd>Piaynemo · Arborek</dd></div>
       </dl>
     </div>
@@ -613,7 +615,7 @@ html.has-motion.fine .cur{display:grid}
       <div><span class="mono mute">Unit 03</span><h3 class="xl">Bintang Pasifik 03</h3><p data-en="For larger groups and the Sorong–Waisai transfer.">Untuk rombongan besar dan transfer Sorong–Waisai.</p></div>
       <dl class="spec">
         <div><dt class="mono" data-en="Capacity">Kapasitas</dt><dd data-en="12 passengers">12 orang</dd></div>
-        <div><dt class="mono" data-en="Engine">Mesin</dt><dd>2 × 85 PK</dd></div>
+        <div><dt class="mono" data-en="Engine">Mesin</dt><dd data-en="2 × 85 HP">2 × 85 PK</dd></div>
         <div><dt class="mono" data-en="Best for">Cocok untuk</dt><dd>Transfer</dd></div>
       </dl>
     </div>
@@ -622,20 +624,20 @@ html.has-motion.fine .cur{display:grid}
 
 <!-- 05 COMPOSER -->
 <section class="sec light" id="pesan" style="background:var(--paper)">
-  <div class="bar mono"><span data-en="(05) Book">(05) Pesan</span><span data-en="No payment on the website">Tanpa pembayaran di website</span></div>
+  <div class="bar mono"><span data-en="(05) Book a boat">(05) Pesan boat</span><span data-en="No payment on the website">Tanpa pembayaran di website</span></div>
   <div class="comp">
     <div>
       <form class="madlib" id="madlib" onsubmit="return false" data-rise>
-        <span data-en="Hello, I'm interested in the">Halo, saya tertarik paket</span>
-        <select class="ml" id="f-paket" aria-label="Paket">
+        <span data-en="Hello, I&#x27;m interested in the">Halo, saya tertarik rute</span>
+        <select class="ml" id="f-paket" aria-label="Rute" data-aria-en="Route">
           <option>Piaynemo &amp; Telaga Bintang</option><option>Wayag Full Day</option><option>Arborek &amp; Manta</option><option>Teluk Kabui &amp; Pasir Timbul</option><option>Misool</option><option>Transfer Sorong – Waisai</option>
         </select>
-        <span data-en="package on">untuk tanggal</span>
-        <input class="ml" type="date" id="f-tgl" aria-label="Tanggal">
+        <span data-en="route on">untuk tanggal</span>
+        <input class="ml" type="date" id="f-tgl" aria-label="Tanggal" data-aria-en="Date">
         <span data-en="for">untuk</span>
-        <span class="num"><button type="button" data-step="-1" aria-label="Kurangi">−</button><output id="f-n">4</output><button type="button" data-step="1" aria-label="Tambah">+</button></span>
+        <span class="num"><button type="button" data-step="-1" aria-label="Kurangi penumpang" data-aria-en="Fewer passengers">−</button><output id="f-n">4</output><button type="button" data-step="1" aria-label="Tambah penumpang" data-aria-en="More passengers">+</button></span>
         <span data-en="people. Pick me up in">orang. Jemput di</span>
-        <select class="ml" id="f-jemput" aria-label="Titik jemput"><option>Waisai</option><option>Sorong</option><option>Homestay / Resort</option></select><span>.</span>
+        <select class="ml" id="f-jemput" aria-label="Titik jemput" data-aria-en="Pick-up point"><option>Waisai</option><option>Sorong</option><option>Homestay / Resort</option></select><span>.</span>
       </form>
       <ol class="steps mono" data-stag>
         <li><span class="mute">01</span><b data-en="Choose a route">Pilih rute</b><p data-en="Compare time, capacity and starting price in one list.">Bandingkan waktu, kapasitas, dan harga mulai dalam satu daftar.</p></li>
@@ -648,6 +650,7 @@ html.has-motion.fine .cur{display:grid}
       <div class="wa-chat"><div class="bub" id="bub"><span id="msg"></span><time id="msgt"></time></div></div>
       <div class="wa-foot">
         <button class="go" id="send" data-mag><svg><use href="#wa"/></svg><span data-en="Send to WhatsApp">Kirim ke WhatsApp</span><span class="ar" aria-hidden="true">→</span></button>
+        <p class="mono help" id="help"></p>
         <p class="mono" id="demo" data-en="Demo: on the live site this opens WhatsApp to the client's number with this message already typed.">Demo: di website asli, tombol ini membuka WhatsApp ke nomor klien dengan pesan ini sudah terketik.</p>
       </div>
     </aside>
@@ -691,7 +694,7 @@ html.has-motion.fine .cur{display:grid}
   <blockquote class="quote" data-split data-en="“Booked from home over WhatsApp two weeks ahead. Clear price, no surprises at the jetty.”">“Pesan dari rumah lewat WhatsApp dua minggu sebelumnya. Harga jelas, tanpa kejutan di dermaga.”</blockquote>
   <div class="q-meta mono" data-rise>
     <span class="mute" data-en="Sample review. To be replaced by real guest reviews from Google Maps.">Contoh ulasan. Diganti ulasan asli tamu dari Google Maps.</span>
-    <div><a href="#ulasan" class="tx">Google Maps ↗</a><a href="#ulasan" class="tx">TripAdvisor ↗</a></div>
+    <div><a href="#ulasan" class="tx" data-en="Reviews on Google Maps ↗">Ulasan di Google Maps ↗</a><a href="#ulasan" class="tx" data-en="Reviews on TripAdvisor ↗">Ulasan di TripAdvisor ↗</a></div>
   </div>
 </section>
 
@@ -723,9 +726,9 @@ html.has-motion.fine .cur{display:grid}
 <section class="sec light" id="jurnal" style="padding-top:0">
   <div class="bar mono"><span data-en="(10) Journal">(10) Jurnal</span><span data-en="Destination guides">Panduan destinasi</span></div>
   <div data-stag>
-    <a class="jr" href="#jurnal" data-cur="Baca"><span class="mono mute" data-en="Route guide">Panduan rute</span><h3 data-en="A speedboat trip to Wayag and Piaynemo">Trip ke Wayag dan Piaynemo dengan speedboat</h3><div class="ph"><img data-img="photo-1703769605314-18648cfc3428" alt=""></div><span class="ar" aria-hidden="true">→</span></a>
-    <a class="jr" href="#jurnal" data-cur="Baca"><span class="mono mute" data-en="Under the sea">Bawah laut</span><h3 data-en="Where to snorkel and see mantas in Raja Ampat">Spot snorkeling dan melihat manta di Raja Ampat</h3><div class="ph"><img data-img="photo-1549132734-353aad5e228c" alt=""></div><span class="ar" aria-hidden="true">→</span></a>
-    <a class="jr" href="#jurnal" data-cur="Baca"><span class="mono mute" data-en="Budget">Biaya</span><h3 data-en="Getting to Raja Ampat and what a boat really costs">Cara ke Raja Ampat dan estimasi biaya sewa boat</h3><div class="ph"><img data-img="photo-1650445332429-75ceee3f3226" alt=""></div><span class="ar" aria-hidden="true">→</span></a>
+    <a class="jr" href="#jurnal" data-cur="Baca" data-cur-en="Read"><span class="mono mute" data-en="Route guide">Panduan rute</span><h3 data-en="A speedboat trip to Wayag and Piaynemo">Trip ke Wayag dan Piaynemo dengan speedboat</h3><div class="ph"><img data-img="photo-1703769605314-18648cfc3428" alt=""></div><span class="ar" aria-hidden="true">→</span></a>
+    <a class="jr" href="#jurnal" data-cur="Baca" data-cur-en="Read"><span class="mono mute" data-en="Under the sea">Bawah laut</span><h3 data-en="Where to snorkel and see mantas in Raja Ampat">Spot snorkeling dan melihat manta di Raja Ampat</h3><div class="ph"><img data-img="photo-1549132734-353aad5e228c" alt=""></div><span class="ar" aria-hidden="true">→</span></a>
+    <a class="jr" href="#jurnal" data-cur="Baca" data-cur-en="Read"><span class="mono mute" data-en="Budget">Biaya</span><h3 data-en="Getting to Raja Ampat and what a boat really costs">Cara ke Raja Ampat dan estimasi biaya sewa boat</h3><div class="ph"><img data-img="photo-1650445332429-75ceee3f3226" alt=""></div><span class="ar" aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -748,7 +751,7 @@ html.has-motion.fine .cur{display:grid}
   <div class="f-end mono"><span>© 2027 Trip Bintang Pasifik Boat R4</span><span data-en="Design mockup, reference 2 · not the final website">Mockup desain, referensi 2 · bukan website final</span></div>
 </footer>
 
-<a href="#pesan" class="fab" data-book="" aria-label="Pesan via WhatsApp"><svg><use href="#wa"/></svg></a>
+<a href="#pesan" class="fab" data-book="" aria-label="Pesan via WhatsApp" data-aria-en="Book on WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <!-- GSAP 3.13.0 + ScrollTrigger, Lenis 1.3.4 -->
 <script src="vendor/gsap.min.js"></script>
@@ -790,6 +793,11 @@ function split(el){
 
 /* ---------- Language ---------- */
 $$('[data-en]').forEach(el=>el.dataset.id=el.innerHTML);
+
+/* Screen-reader labels follow the language too */
+$$('[data-aria-en]').forEach(el=>el.dataset.ariaId=el.getAttribute('aria-label'));
+function applyAria(){ $$('[data-aria-en]').forEach(el=>el.setAttribute('aria-label',lang==='en'?el.dataset.ariaEn:el.dataset.ariaId)); }
+const renderCounts=()=>$$('[data-count]').forEach(el=>el.textContent=(+el.dataset.count).toLocaleString(lang==='en'?'en-US':'id-ID'));
 function setLang(l){
   lang=l; root.lang=l;
   $$('[data-en]').forEach(el=>{
@@ -797,7 +805,7 @@ function setLang(l){
     if(motion&&el.hasAttribute('data-split')){ split(el); gsap.set(el,{autoAlpha:1}); }
   });
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
-  msg(false); fitSels();
+  msg(false); fitSels(); applyAria(); renderCounts();
   if(motion){ initManifesto(); ScrollTrigger.refresh(); }
 }
 $$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
@@ -810,11 +818,16 @@ function fmtDate(v){
   return new Date(v+'T00:00').toLocaleDateString(lang==='en'?'en-GB':'id-ID',{day:'numeric',month:'long',year:'numeric'});
 }
 function msg(animate=true){
-  const p=fP.value, n=fN.value, j=fJ.value, d=fmtDate(fT.value);
-  $('#msg').innerHTML=lang==='en'
-    ? `Hello Trip Bintang Pasifik Boat R4, I'm interested in the <b>${p}</b> package on <b>${d}</b> for <b>${n} people</b>. Pick-up: ${j}. Please confirm availability.`
-    : `Halo Trip Bintang Pasifik Boat R4, saya tertarik paket <b>${p}</b> untuk tanggal <b>${d}</b>, jumlah penumpang <b>${n} orang</b>. Titik jemput: ${j}. Mohon info ketersediaan.`;
-  $('#msgt').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+' ✓✓';
+  const p=fP.value, n=+fN.value, has=!!fT.value, d=fmtDate(fT.value), en=lang==='en';
+  const j=/^Homestay/.test(fJ.value)?(en?"my homestay/resort (I'll send the name in chat)":'homestay/resort saya (namanya saya kirim di chat)'):fJ.value;
+  /* The message reads naturally whether or not a date was picked */
+  $('#msg').innerHTML=en
+    ? `Hello Trip Bintang Pasifik Boat R4, I'm interested in the <b>${p}</b> route`+(has?` on <b>${d}</b>`:'')+` for <b>${n} ${n===1?'person':'people'}</b>.`+(has?'':" I haven't set a date yet.")+` Pick-up: ${j}. Please confirm availability.`
+    : `Halo Trip Bintang Pasifik Boat R4, saya tertarik rute <b>${p}</b>`+(has?` untuk tanggal <b>${d}</b>`:'')+`, jumlah penumpang <b>${n} orang</b>.`+(has?'':' Tanggalnya belum saya tentukan.')+` Titik jemput: ${j}. Mohon info ketersediaan.`;
+  $('#help').textContent=has
+    ? (en?'You can still edit the message in WhatsApp before sending.':'Pesan masih bisa diubah di WhatsApp sebelum dikirim.')
+    : (en?'No date yet. Pick one in the sentence, or write it in the chat.':'Tanggal belum diisi. Pilih tanggalnya di kalimat pesan, atau tulis langsung di chat.');
+  $('#msgt').textContent=new Date().toLocaleTimeString(en?'en-GB':'id-ID',{hour:'2-digit',minute:'2-digit'})+' ✓✓';
   if(motion&&animate) gsap.fromTo('#bub',{scale:.96,y:10},{scale:1,y:0,duration:.6,ease:'power4.out',overwrite:true});
 }
 [fP,fT,fJ].forEach(f=>f.addEventListener('change',()=>msg()));
@@ -972,7 +985,7 @@ $$('[data-speed]').forEach(el=>{
 $$('[data-count]').forEach(el=>{
   const end=+el.dataset.count, o={v:0};
   gsap.to(o,{v:end,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true},
-    onUpdate(){el.textContent=Math.round(o.v).toLocaleString('id-ID')}});
+    onUpdate(){el.textContent=Math.round(o.v).toLocaleString(lang==='en'?'en-US':'id-ID')}});
 });
 
 const mm=gsap.matchMedia();
@@ -1018,7 +1031,7 @@ if(fine){
   const cx=gsap.quickTo(cur,'x',{duration:.35,ease:'power3.out'}), cy=gsap.quickTo(cur,'y',{duration:.35,ease:'power3.out'});
   addEventListener('pointermove',e=>{cx(e.clientX);cy(e.clientY)},{passive:true});
   $$('[data-cur]').forEach(t=>{
-    t.addEventListener('pointerenter',()=>{ curl.textContent=t.closest('.rt.open')?'–':t.dataset.cur; gsap.to(cur,{scale:t.classList.contains('rt-h')?.5:1,duration:.45,ease:'power3.out',overwrite:'auto'}); });
+    t.addEventListener('pointerenter',()=>{ curl.textContent=t.closest('.rt.open')?'–':((lang==='en'&&t.dataset.curEn)||t.dataset.cur); gsap.to(cur,{scale:t.classList.contains('rt-h')?.5:1,duration:.45,ease:'power3.out',overwrite:'auto'}); });
     t.addEventListener('pointerleave',()=>gsap.to(cur,{scale:0,duration:.35,overwrite:'auto'}));
   });
 }
