@@ -926,7 +926,7 @@ intro.to(c,{v:100,duration:.9,ease:'power2.inOut',onUpdate(){ldn.textContent=Str
   .to(loader,{yPercent:-100,duration:1.05,ease:'expo.inOut'})
   .add(()=>lenis.start(),'>-0.4') /* scrolling is free as soon as the curtain lifts */
   .fromTo('.hero-img img',{scale:1.32},{scale:1,duration:2.4,ease:'expo.out'},'<.1')
-  .fromTo('.mega .c>i',{yPercent:108},{yPercent:0,duration:1.25,ease:'power4.out',stagger:.045},'<.35')
+  .fromTo('.mega .c>i',{yPercent:160},{yPercent:0,duration:1.25,ease:'power4.out',stagger:.045},'<.35')
   .fromTo('.hero [data-in]',{y:26,autoAlpha:0},{y:0,autoAlpha:1,duration:1,stagger:.09},'<.3')
   .fromTo('.nav',{yPercent:-100},{yPercent:0,duration:.9},'<');
 
@@ -950,7 +950,7 @@ gsap.fromTo('.mq-t',{xPercent:2},{xPercent:-38,ease:'none',scrollTrigger:{trigge
 /* Headings: words rise out of a mask */
 $$('[data-split]').forEach(el=>{
   const ws=split(el); gsap.set(el,{autoAlpha:1});
-  gsap.fromTo(ws,{yPercent:112},{yPercent:0,duration:1.1,ease:'power4.out',stagger:.045,scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+  gsap.fromTo(ws,{yPercent:160},{yPercent:0,duration:1.1,ease:'power4.out',stagger:.045,scrollTrigger:{trigger:el,start:'top 88%',once:true}});
 });
 
 /* Manifesto: words fill in as you read down */

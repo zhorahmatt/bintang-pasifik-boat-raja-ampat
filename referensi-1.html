@@ -1021,6 +1021,9 @@ if(!motion){
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   scrollTo(0,0);
   const E='power4.out';
+  /* Words start this far below their line. The mask is taller than the line (it has padding so
+     descenders are not cut), so the start must clear the whole mask or letter tops peek through. */
+  const WORD_START=160;
 
   lenis=new Lenis({autoRaf:false,lerp:.09,wheelMultiplier:.9,anchors:{offset:-76}});
   lenis.on('scroll',ScrollTrigger.update);
@@ -1033,7 +1036,7 @@ if(!motion){
     .fromTo('.hero-bg img',{scale:1.24},{scale:1,duration:2.6,ease:'expo.out'},0)
     .from('.nav',{yPercent:-100,duration:.9},.1)
     .from('.hero .eyebrow',{x:-24,autoAlpha:0,duration:.9},.25)
-    .from(h1w,{yPercent:112,duration:1.15,stagger:.05},.35)
+    .from(h1w,{yPercent:WORD_START,duration:1.15,stagger:.05},.35)
     .from('.hero .sub',{y:24,autoAlpha:0,duration:1},.8)
     .from('.hero-cta>*',{y:22,autoAlpha:0,duration:.9,stagger:.09},.95)
     .from('.hero-note',{autoAlpha:0,duration:.9},1.2)
@@ -1061,13 +1064,14 @@ if(!motion){
     const words=split(h), hls=$$('.hl',h);
     const tl=gsap.timeline({defaults:{ease:E},scrollTrigger:{trigger:h,start:'top 86%',once:true}});
     if(eb) tl.from(eb,{x:-22,autoAlpha:0,duration:.8},0);
-    tl.from(words,{yPercent:112,duration:1.05,stagger:.04},.08);
+    tl.from(words,{yPercent:WORD_START,duration:1.05,stagger:.04},.08);
     if(hls.length) tl.fromTo(hls,{backgroundSize:'0% 100%'},{backgroundSize:'100% 100%',duration:.9,ease:'power2.inOut'},.6);
     if(rest.length) tl.from(rest,{y:28,autoAlpha:0,duration:.9,stagger:.07},.35);
   });
 
   /* --- Facts: cards arrive, numbers count up --- */
   const sg=$('.stat-grid'); sg.classList.remove('rv');
+  $$('.stat b',sg).forEach((b,i)=>b.textContent='0'+FACTS[i][1]); /* start from zero, so the final number never flashes before the count */
   gsap.timeline({scrollTrigger:{trigger:sg,start:'top 85%',once:true}})
     .from(sg.children,{y:40,autoAlpha:0,scale:.94,duration:.95,ease:E,stagger:.09})
     .add(()=>$$('.stat b',sg).forEach((b,i)=>{ const o={v:0};
@@ -1096,7 +1100,7 @@ if(!motion){
   gsap.set($('.bg img',cta),{scale:1.18});
   gsap.timeline({defaults:{ease:E},scrollTrigger:{trigger:cta,start:'top 86%',once:true}})
     .fromTo(cta,{clipPath:'inset(12% 9% 12% 9% round 32px)',autoAlpha:0},{clipPath:'inset(0% 0% 0% 0% round 32px)',autoAlpha:1,duration:1.35,clearProps:'clipPath'})
-    .from(ctaW,{yPercent:112,duration:1.05,stagger:.045},.35)
+    .from(ctaW,{yPercent:WORD_START,duration:1.05,stagger:.045},.35)
     .from([$('p',cta),$('.btn',cta)],{y:24,autoAlpha:0,duration:.9,stagger:.1},.7);
 
   /* --- Destination rail slides in; footer settles --- */
