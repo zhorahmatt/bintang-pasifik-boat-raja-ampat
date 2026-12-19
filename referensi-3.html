@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sewa Speedboat Raja Ampat dari Waisai · Trip Bintang Pasifik Boat R4 (Mockup 3)</title>
+<meta name="description" content="Mockup referensi desain 3 untuk website Trip Bintang Pasifik Boat R4: sewa speedboat wisata Raja Ampat dengan pemesanan lewat WhatsApp.">
+<script>document.documentElement.classList.add('pre')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..900&family=Red+Hat+Text:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="vendor/lenis.css">
+<!--
+  ARAH VISUAL — "Aplikasi di saku"
+  · Terasa seperti aplikasi booking yang sudah akrab di HP: bilah tab di bawah, kartu paket,
+    lembar detail yang naik dari bawah, dan bilah harga yang menempel.
+  · Warna: putih dan abu kebiruan, biru laut untuk navigasi dan penanda, kuning untuk label.
+    Hijau hanya dipakai untuk aksi WhatsApp.
+  · Huruf: Red Hat Display (judul) + Red Hat Text (isi).
+  · CSS ditulis mobile-first: gaya dasar untuk HP, lalu diperluas untuk layar lebar.
+  · Copy sama dengan referensi 1. Foto contoh dari Unsplash di ./foto, pustaka animasi di ./vendor.
+-->
+<style>
+:root{
+  --bg:#f3f6fa; --card:#fff; --ink:#0c1a2b; --mute:#5b6b7f; --line:#e2e8f0;
+  --blue:#1553e0; --blue-soft:#e9f0ff; --sun:#ffd447; --sun-soft:#fff5cc;
+  --go:#25d366; --go-ink:#04250f;
+  --display:"Red Hat Display","Helvetica Neue",Arial,sans-serif; --body:"Red Hat Text",system-ui,sans-serif;
+  --pad:18px; --r:18px; --ease:cubic-bezier(.19,1,.22,1);
+  --shadow:0 10px 30px -14px rgba(12,26,43,.28);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;font-family:var(--body);font-size:1rem;line-height:1.5;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+h2{font-size:1.5rem;text-wrap:balance}
+.wrap{padding-inline:var(--pad);max-width:1160px;margin-inline:auto}
+.sec{padding-block:34px}
+.lead{color:var(--mute);margin-top:10px;max-width:60ch}
+.ph{position:relative;overflow:hidden;background:#cfdcea}
+.ph img{position:absolute;inset:0}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.wa-ic{width:20px;height:20px;flex:none;fill:currentColor}
+.fine{font-size:.82rem;color:var(--mute)}
+
+/* The booking action is the only green thing */
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--go);color:var(--go-ink);font-weight:700;font-size:.98rem;transition:background .25s,transform .25s}
+.go:active{transform:scale(.98)}
+.go:hover{background:#49e384}
+.go.block{width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:700;font-size:.94rem}
+.btn:hover{border-color:var(--ink)}
+.tag{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--sun-soft);color:#6b5200;font-size:.74rem;font-weight:700}
+.tag.blue{background:var(--blue-soft);color:var(--blue)}
+
+/* Notice + header */
+.notice{background:var(--ink);color:#c9d6e6;font-size:.76rem;text-align:center;padding:8px var(--pad)}
+.notice b{color:var(--sun);letter-spacing:.1em;margin-right:6px}
+.top{position:absolute;left:0;right:0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px var(--pad);color:#fff}
+.logo{font-family:var(--display);font-weight:900;font-size:1.06rem;letter-spacing:-.03em;line-height:1}
+.logo small{display:block;font-family:var(--body);font-weight:600;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.nav{display:none}
+.lang{margin-left:auto;display:flex;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);border-radius:999px;padding:3px}
+.lang button{min-width:42px;min-height:38px;border-radius:999px;font-size:.8rem;font-weight:800}
+.lang button.on{background:#fff;color:var(--ink)}
+.top .go{display:none}
+
+/* Hero: photo with a sheet rising over it */
+.hero-photo{height:46svh;min-height:300px;max-height:460px}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,26,43,.55),rgba(12,26,43,0) 45%)}
+.hero-sheet{position:relative;margin-top:-28px;background:var(--card);border-radius:28px 28px 0 0;padding:24px var(--pad) 28px}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+h1{font-size:clamp(1.9rem,8.6vw,2.5rem);margin:10px 0 12px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{color:var(--mute)}
+.owner{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:.9rem;font-weight:600}
+.owner i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--go);margin-top:7px;box-shadow:0 0 0 5px rgba(37,211,102,.2)}
+
+/* Trip form: stacked fields, like filling in where / when / who */
+.trip{margin-top:22px;display:grid;gap:10px}
+.trip h3{font-size:1.2rem}
+.trip>p{color:var(--mute);font-size:.9rem;margin-bottom:4px}
+.fld{display:block;border:1.5px solid var(--line);border-radius:16px;padding:9px 14px 6px;background:var(--card);transition:border-color .2s,box-shadow .2s}
+.fld:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.fld>span{display:block;font-size:.76rem;font-weight:700;color:var(--mute)}
+.fld select,.fld input{width:100%;min-height:36px;border:0;background:transparent;font-weight:700;font-size:1rem;outline:none;padding:0;appearance:none;-webkit-appearance:none}
+.fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230c1a2b' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right center/18px;padding-right:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step{display:flex;align-items:center;justify-content:space-between;min-height:36px}
+.step button{width:40px;height:40px;margin:-2px -8px;border-radius:50%;font-size:1.3rem;font-weight:700}
+.step button:hover{background:var(--bg)}
+.step output{font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:4px 0 6px}
+.seg button{min-height:42px;border-radius:12px;background:var(--bg);font-size:.86rem;font-weight:700;line-height:1.1;padding:0 6px}
+.seg button.on{background:var(--ink);color:#fff}
+.hint{font-size:.78rem;color:var(--mute)}
+.trip small{display:block;text-align:center;font-size:.8rem;color:var(--mute)}
+
+/* Destination chips */
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px var(--pad) 10px;margin-inline:calc(var(--pad)*-1)}
+.rail::-webkit-scrollbar{display:none}
+.where{display:flex;align-items:center;gap:10px;flex:none;scroll-snap-align:start;padding:6px 16px 6px 6px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);text-align:left;min-height:56px}
+.where .ph{width:44px;height:44px;border-radius:50%;flex:none}
+.where b{display:block;font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.where small{font-size:.76rem;color:var(--mute);white-space:nowrap}
+
+/* Package tabs + cards */
+.tabs{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;border-bottom:1.5px solid var(--line);margin:18px calc(var(--pad)*-1) 16px;padding-inline:var(--pad)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;min-height:46px;font-family:var(--display);font-weight:800;font-size:1.02rem;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tab.on{color:var(--blue);border-color:var(--blue)}
+.pks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pk{display:flex;flex-direction:column;width:100%;text-align:left;background:var(--card);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 0 var(--line);transition:transform .35s var(--ease),box-shadow .35s}
+.pk:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pk[hidden]{display:none}
+.pk .ph{aspect-ratio:4/3}
+.pk-b{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pk-t{font-family:var(--display);font-weight:800;font-size:1rem;letter-spacing:-.02em;line-height:1.15}
+.pk-m{font-size:.78rem;color:var(--mute)}
+.pk-d{display:none}
+.pk-p{margin-top:auto;padding-top:6px;font-size:.76rem;color:var(--mute)}
+.pk-p b{display:block;font-family:var(--display);font-weight:800;font-size:1.06rem;color:var(--ink);letter-spacing:-.02em}
+.pk .tag{align-self:flex-start}
+
+/* Facts */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.fact{background:var(--card);border-radius:var(--r);padding:16px}
+.fact b{display:block;font-family:var(--display);font-weight:900;font-size:1.9rem;letter-spacing:-.04em;line-height:1;color:var(--blue)}
+.fact span{display:block;font-size:.84rem;color:var(--mute);margin-top:8px}
+.honors{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* Fleet rail */
+.kit{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.boat{flex:0 0 82%;max-width:360px;scroll-snap-align:start;background:var(--card);border-radius:var(--r);overflow:hidden}
+.boat .ph{aspect-ratio:16/10}
+.boat-b{padding:16px}
+.boat h3{font-size:1.2rem}
+.boat-b>p{color:var(--mute);font-size:.9rem;margin:6px 0 12px}
+.spec div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding:9px 0;font-size:.9rem}
+.spec dt{color:var(--mute)}.spec dd{font-weight:700}
+.boat .btn{width:100%;margin-top:8px}
+
+/* Steps + itinerary share one timeline look */
+.line li{position:relative;display:grid;grid-template-columns:34px 1fr;gap:14px;padding-bottom:20px}
+.line li::before{content:"";position:absolute;left:16px;top:34px;bottom:0;border-left:2px dotted #b9c6d6}
+.line li:last-child{padding-bottom:0}.line li:last-child::before{display:none}
+.dot{width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:.9rem}
+.dot.end{background:var(--sun);color:var(--ink);font-size:.62rem}
+.line b{display:block;font-family:var(--display);font-weight:800;letter-spacing:-.02em;padding-top:5px}
+.line p{color:var(--mute);font-size:.9rem;margin-top:2px}
+
+/* Safety list */
+.vows{display:grid;gap:10px;margin-top:18px}
+.vows li{background:var(--card);border-radius:var(--r);padding:16px}
+.vows b{display:block;font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+.vows span{display:block;color:var(--mute);font-size:.9rem;margin-top:4px}
+.sasi{margin-top:14px;padding:14px 16px;border-radius:var(--r);background:var(--blue-soft);color:#143a94;font-size:.9rem}
+
+/* Gallery rail */
+.shot{flex:0 0 70%;max-width:320px;aspect-ratio:4/5;border-radius:var(--r);scroll-snap-align:start}
+.shot figcaption{position:absolute;left:10px;bottom:10px;z-index:1;background:rgba(12,26,43,.72);color:#fff;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px}
+
+/* Review */
+.quote{background:var(--ink);color:#fff;border-radius:24px;padding:24px var(--pad)}
+.quote blockquote{font-family:var(--display);font-weight:700;font-size:1.3rem;letter-spacing:-.025em;line-height:1.22}
+.quote p{color:#a9bbd0;font-size:.82rem;margin-top:14px}
+.quote div{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.quote .btn{background:transparent;border-color:rgba(255,255,255,.3);color:#fff;min-height:44px;font-size:.86rem}
+
+/* Info + FAQ */
+.know{display:grid;gap:10px;margin-top:18px}
+.know div{background:var(--card);border-radius:var(--r);padding:16px}
+.know dt{font-family:var(--display);font-weight:800;letter-spacing:-.02em}
+.know dd{color:var(--mute);font-size:.9rem;margin-top:4px}
+.faq{margin-top:26px}
+.faq h2{margin-bottom:10px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:1.2rem;font-weight:500;transition:transform .4s var(--ease)}
+details[open] summary::after{transform:rotate(45deg);background:var(--ink);color:#fff}
+details p{color:var(--mute);padding-bottom:18px}
+.ask{margin-top:18px;display:grid;gap:12px}
+
+/* Guides */
+.posts{display:grid;gap:10px;margin-top:18px}
+.post{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:var(--r);padding:10px}
+.post .ph{aspect-ratio:1;border-radius:12px}
+.post small{font-size:.74rem;font-weight:700;color:var(--blue);letter-spacing:.06em;text-transform:uppercase}
+.post b{display:block;font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin-top:3px}
+
+/* Closing + footer */
+.cta{position:relative;border-radius:24px;overflow:hidden;color:#fff;padding:30px var(--pad)}
+.cta .bg{position:absolute;inset:0}
+.cta .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(12,26,43,.9),rgba(21,83,224,.55))}
+.cta>*:not(.bg){position:relative}
+.cta h2{font-size:1.7rem}
+.cta p{color:rgba(255,255,255,.86);margin:10px 0 18px}
+footer{padding:30px 0 10px;font-size:.9rem;color:var(--mute)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px 16px}
+footer h4{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+footer li a{display:block;padding:9px 0}
+footer .logo{color:var(--ink)}
+.f-end{border-top:1px solid var(--line);margin-top:20px;padding-top:14px;font-size:.8rem;display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+
+/* Bottom tab bar: the main navigation on a phone */
+.tabbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(430px,calc(100% - 24px));display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 16px 40px -16px rgba(12,26,43,.45)}
+.tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border-radius:999px;font-size:.68rem;font-weight:700;color:var(--mute);transition:color .25s,background .25s}
+.tabbar a.on{color:var(--blue);background:var(--blue-soft)}
+.tabbar .wa{width:58px;height:58px;min-height:0;margin:-14px auto 0;background:var(--go);color:var(--go-ink);border-radius:50%;box-shadow:0 10px 24px -8px rgba(37,211,102,.8)}
+.tabbar .wa .wa-ic{width:28px;height:28px}
+
+/* Sheets: package detail and message preview rise from the bottom */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(12,26,43,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.scrim.on{opacity:1;visibility:visible}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:92svh;display:flex;flex-direction:column;background:var(--card);border-radius:26px 26px 0 0;transform:translateY(105%);visibility:hidden;transition:transform .55s var(--ease),visibility .55s}
+.sheet.on{transform:none;visibility:visible}
+.sheet-x{position:absolute;top:12px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);font-size:1.4rem;line-height:1;box-shadow:var(--shadow)}
+.sheet-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.ps-img{aspect-ratio:16/10;border-radius:26px 26px 0 0}
+.ps-body{padding:18px var(--pad) 22px;display:grid;gap:10px}
+.ps-body h3{font-size:1.5rem}
+.ps-meta{font-size:.9rem;color:var(--mute);font-weight:600}
+.ps-body h4{font-size:1rem;margin-top:8px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--card)}
+.bar small{display:block;font-size:.74rem;color:var(--mute)}
+.bar b{font-family:var(--display);font-weight:900;font-size:1.25rem;letter-spacing:-.03em}
+.bar i{font-style:normal;font-size:.8rem;color:var(--mute)}
+.ms-top{display:flex;align-items:center;gap:10px;padding:18px var(--pad) 12px;padding-right:64px}
+.ms-top b{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.ms-top small{display:block;color:var(--mute);font-size:.8rem}
+.chat{background:#efe7dd;padding:18px var(--pad);display:flex;justify-content:flex-end}
+.bub{max-width:92%;background:#d9fdd3;color:#0b1f16;padding:10px 12px 6px;border-radius:12px 3px 12px 12px;font-size:.95rem;line-height:1.45;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.bub time{display:block;text-align:right;font-size:.66rem;opacity:.6;margin-top:2px}
+.ms-foot{padding:14px var(--pad) calc(16px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.ms-foot p{font-size:.86rem;text-align:center}
+.ms-foot .demo{font-size:.76rem;color:var(--mute)}
+.ms-foot .demo.hit{color:var(--blue);font-weight:700}
+
+/* Guard so nothing flashes before the motion setup has run */
+html.pre body{visibility:hidden;animation:unpre 0s 2.5s forwards}
+@keyframes unpre{to{visibility:visible}}
+
+/* ------------------------------ wider screens ------------------------------ */
+@media (min-width:700px){
+  :root{--pad:28px}
+  h2{font-size:1.9rem}
+  .sec{padding-block:48px}
+  .pks{grid-template-columns:repeat(3,1fr);gap:16px}
+  .pk-d{display:block;font-size:.86rem;color:var(--mute)}
+  .facts{grid-template-columns:repeat(4,1fr)}
+  .vows,.know{grid-template-columns:1fr 1fr}
+  .posts{grid-template-columns:repeat(3,1fr)}
+  .post{grid-template-columns:1fr;padding:12px}.post .ph{aspect-ratio:16/10}
+  .f-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
+  .cta{padding:48px}.cta h2{font-size:2.4rem}
+}
+@media (min-width:980px){
+  body{padding-bottom:0}
+  .tabbar{display:none}
+  .top{position:sticky;top:0;background:rgba(243,246,250,.9);backdrop-filter:blur(14px);color:var(--ink);border-bottom:1px solid var(--line);padding-block:12px}
+  .top>*{position:relative}
+  .nav{display:flex;gap:26px;margin-left:36px;font-weight:700;font-size:.92rem}
+  .nav a{padding:8px 0;border-bottom:2px solid transparent}
+  .nav a:hover,.nav a.on{border-color:var(--blue);color:var(--blue)}
+  .lang{background:var(--card);border:1px solid var(--line)}
+  .lang button.on{background:var(--ink);color:#fff}
+  .top .go{display:inline-flex;min-height:44px;font-size:.9rem;padding:0 18px}
+  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start;max-width:1160px;margin:0 auto;padding:28px var(--pad) 10px}
+  .hero-photo{height:auto;max-height:none;min-height:0;aspect-ratio:4/3;border-radius:28px;order:2;grid-column:1}
+  .hero-photo::after{display:none}
+  .hero-sheet{display:contents}
+  .hero-copy{grid-column:1;order:1}
+  h1{font-size:3.5rem}
+  .sub{font-size:1.08rem;max-width:52ch}
+  .trip{grid-column:2;grid-row:1/3;order:3;margin-top:0;background:var(--card);border-radius:24px;padding:24px;box-shadow:var(--shadow);position:sticky;top:92px}
+  .rail{margin-inline:0;padding-inline:0}
+  .tabs{margin-inline:0;padding-inline:0}
+  .boat{flex-basis:calc((100% - 20px)/3);max-width:none}
+  .shot{flex-basis:calc((100% - 30px)/4);max-width:none}
+  .line.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .line.steps li{padding-bottom:0}.line.steps li::before{display:none}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .faq{margin-top:0}
+  .quote{padding:44px}.quote blockquote{font-size:2rem;max-width:26ch}
+  /* Sheets become a side drawer and a centred dialog */
+  .sheet.ps{left:auto;top:0;bottom:0;width:480px;max-height:none;border-radius:26px 0 0 26px;transform:translateX(105%)}
+  .sheet.ps.on{transform:none}
+  .ps-img{border-radius:26px 0 0 0}
+  .sheet.ms{left:50%;right:auto;bottom:auto;top:50%;width:460px;border-radius:26px;transform:translate(-50%,-46%);opacity:0;transition:transform .45s var(--ease),opacity .3s,visibility .45s}
+  .sheet.ms.on{transform:translate(-50%,-50%);opacity:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500a7 7 0 10-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol>
+  <symbol id="i-boat" viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-3M5 17v-6l7-3 7 3v6M12 8V4"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.400v.200"/></symbol>
+</svg>
+
+<div class="notice"><b>MOCKUP</b><span data-en="Reference 3. Photos, prices and the review are samples to be replaced with the client's real material.">Referensi 3. Foto, harga, dan ulasan adalah contoh yang akan diganti materi asli klien.</span></div>
+
+<header class="top">
+  <a href="#top" class="logo">Bintang Pasifik<small>Boat R4 · Raja Ampat</small></a>
+  <nav class="nav" aria-label="Utama" data-aria-en="Main">
+    <a href="#paket" data-en="Packages">Paket</a>
+    <a href="#armada" data-en="Fleet">Armada</a>
+    <a href="#galeri" data-en="Gallery">Galeri</a>
+    <a href="#info" data-en="Travel info">Info perjalanan</a>
+    <a href="#blog" data-en="Guides">Panduan</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Bahasa" data-aria-en="Language"><button class="on" data-lang="id">ID</button><button data-lang="en">EN</button></div>
+  <button class="go" data-wa><svg class="wa-ic"><use href="#wa"/></svg><span data-en="Book on WhatsApp">Pesan via WhatsApp</span></button>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="hero-photo ph"><img data-img="photo-1516690561799-46d8f74f9abf" data-w="2000" data-hero alt="Gugusan pulau karst Raja Ampat dilihat dari ketinggian"></div>
+  <div class="hero-sheet">
+    <div class="hero-copy">
+      <p class="kicker" data-en="Speedboat charter · Waisai, Raja Ampat">Sewa speedboat wisata · Waisai, Raja Ampat</p>
+      <h1 data-en="Book your boat from home. &lt;em&gt;Land in Waisai and go.&lt;/em&gt;">Pesan boat dari rumah. <em>Tiba di Waisai, tinggal berangkat.</em></h1>
+      <p class="sub" data-en="Pick a route to Wayag, Piaynemo, Arborek or Misool. See the price per boat and the travel time, then send one WhatsApp message to the boat owner.">Pilih rute ke Wayag, Piaynemo, Arborek, atau Misool. Lihat harga per boat dan waktu tempuhnya, lalu kirim satu pesan WhatsApp ke pemilik boat.</p>
+      <p class="owner"><i></i><span data-en="Your chat goes straight to the boat owner.">Chat Anda masuk langsung ke pemilik boat.</span></p>
+    </div>
+
+    <form class="trip" id="trip">
+      <h3 data-en="Check your dates">Cek tanggal Anda</h3>
+      <p data-en="Fill in the package, date and group size. WhatsApp opens with the message already typed.">Isi paket, tanggal, dan jumlah orang. WhatsApp terbuka dengan pesan yang sudah terketik.</p>
+      <label class="fld"><span data-en="Package">Paket</span>
+        <select id="f-paket">
+          <option>Piaynemo &amp; Telaga Bintang</option><option>Wayag Full Day</option><option>Arborek &amp; Manta</option>
+          <option>Teluk Kabui &amp; Pasir Timbul</option><option>Misool</option><option>Transfer Sorong – Waisai</option>
+        </select>
+      </label>
+      <div class="two">
+        <label class="fld"><span data-en="Date">Tanggal</span><input type="date" id="f-tgl"></label>
+        <div class="fld"><span data-en="Passengers">Penumpang</span>
+          <div class="step"><button type="button" data-step="-1" aria-label="Kurangi penumpang" data-aria-en="Fewer passengers">−</button><output id="f-org">4</output><button type="button" data-step="1" aria-label="Tambah penumpang" data-aria-en="More passengers">+</button></div>
+        </div>
+      </div>
+      <div class="fld"><span data-en="Pick-up point">Titik jemput</span>
+        <div class="seg" id="f-jemput"><button type="button" class="on">Waisai</button><button type="button">Sorong</button><button type="button">Homestay / Resort</button></div>
+        <p class="hint" data-en="Waisai is where the ferry from Sorong arrives.">Waisai adalah pelabuhan tiba feri dari Sorong.</p>
+      </div>
+      <button class="go block" type="submit"><svg class="wa-ic"><use href="#wa"/></svg><span data-en="Check availability on WhatsApp">Cek ketersediaan via WhatsApp</span></button>
+      <small data-en="No payment on the website. Price and schedule are confirmed by chat.">Tanpa pembayaran di website. Harga dan jadwal dikonfirmasi lewat chat.</small>
+    </form>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section class="sec wrap" id="destinasi">
+  <h2 class="rv" data-en="Five places you came all this way for.">Lima tempat yang membuat Anda datang sejauh ini.</h2>
+  <div class="rail rv" style="margin-top:14px">
+    <button class="where" data-open="wayag"><span class="ph"><img data-img="photo-1703769605297-cc74106244d9" alt=""></span><span><b>Wayag</b><small data-en="± 3.5–4 hrs from Waisai">± 3,5–4 jam dari Waisai</small></span></button>
+    <button class="where" data-open="piaynemo"><span class="ph"><img data-img="photo-1771533679926-65e53e4ea7e7" alt=""></span><span><b>Piaynemo</b><small data-en="± 2 hrs from Waisai">± 2 jam dari Waisai</small></span></button>
+    <button class="where" data-open="arborek"><span class="ph"><img data-img="photo-1650509570418-5a9ca4aa01a3" alt=""></span><span><b>Arborek</b><small data-en="± 1 hr from Waisai">± 1 jam dari Waisai</small></span></button>
+    <button class="where" data-open="kabui"><span class="ph"><img data-img="photo-1613382237354-eaebbebe6eba" alt=""></span><span><b>Teluk Kabui</b><small data-en="± 1 hr from Waisai">± 1 jam dari Waisai</small></span></button>
+    <button class="where" data-open="misool"><span class="ph"><img data-img="photo-1650445332429-75ceee3f3226" alt=""></span><span><b>Misool</b><small data-en="Further out, in the south">Lebih jauh, di selatan</small></span></button>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="sec wrap" id="paket" style="padding-top:8px">
+  <h2 class="rv" data-en="See the price and travel time of every package before you leave.">Lihat harga dan waktu tempuh setiap paket sebelum berangkat.</h2>
+  <div class="tabs" id="tabs" role="group" aria-label="Saring paket" data-aria-en="Filter packages">
+    <button class="tab on" data-f="all" data-en="All">Semua</button>
+    <button class="tab" data-f="half" data-en="Half day">Setengah hari</button>
+    <button class="tab" data-f="full" data-en="Full day">Seharian</button>
+    <button class="tab" data-f="transfer">Transfer</button>
+  </div>
+  <div class="pks">
+    <button type="button" class="pk rv" data-pk="piaynemo" data-cat="full" data-name="Piaynemo &amp; Telaga Bintang">
+      <span class="ph"><img data-img="photo-1702664045144-8c97b3034d26" alt="Laguna dan pulau karst Piaynemo dari udara"></span>
+      <span class="pk-b"><span class="tag" data-en="First visit">Kunjungan pertama</span>
+        <span class="pk-t">Piaynemo &amp; Telaga Bintang</span>
+        <span class="pk-m" data-en="± 2 hrs from Waisai · up to 10 people">± 2 jam dari Waisai · maks. 10 orang</span>
+        <span class="pk-d" data-en="Climb to the karst viewpoint, stop at the star-shaped lagoon, then snorkel on the way back.">Naik ke titik pandang gugusan karst, mampir ke laguna berbentuk bintang, lalu snorkeling dalam perjalanan pulang.</span>
+        <span class="pk-p"><span data-en="From">Mulai dari</span><b data-en="Rp8 million / boat">Rp8 jt / boat</b></span></span>
+    </button>
+    <button type="button" class="pk rv" data-pk="wayag" data-cat="full" data-name="Wayag Full Day">
+      <span class="ph"><img data-img="photo-1703769605314-18648cfc3428" alt="Gugusan pulau kecil Wayag"></span>
+      <span class="pk-b"><span class="tag" data-en="Full day">Seharian</span>
+        <span class="pk-t">Wayag Full Day</span>
+        <span class="pk-m" data-en="± 3.5–4 hrs from Waisai · up to 10 people">± 3,5–4 jam dari Waisai · maks. 10 orang</span>
+        <span class="pk-d" data-en="A full day out to the icon of Raja Ampat. From the summit you look down on the karst maze that became the face of these islands.">Sehari penuh menuju ikon Raja Ampat. Dari puncaknya Anda melihat gugusan karst yang menjadi wajah kepulauan ini.</span>
+        <span class="pk-p"><span data-en="From">Mulai dari</span><b data-en="Rp13 million / boat">Rp13 jt / boat</b></span></span>
+    </button>
+    <button type="button" class="pk rv" data-pk="arborek" data-cat="half" data-name="Arborek &amp; Manta">
+      <span class="ph"><img data-img="photo-1544552866-fef1d68c69b5" alt="Pari manta berenang di laut biru"></span>
+      <span class="pk-b"><span class="tag" data-en="Half day">Setengah hari</span>
+        <span class="pk-t">Arborek &amp; Manta</span>
+        <span class="pk-m" data-en="± 1 hr from Waisai · up to 10 people">± 1 jam dari Waisai · maks. 10 orang</span>
+        <span class="pk-d" data-en="Walk through Arborek village, snorkel off its jetty, and get a chance to see manta rays.">Berjalan di kampung wisata Arborek, snorkeling dari dermaganya, dan berpeluang melihat pari manta.</span>
+        <span class="pk-p"><span data-en="From">Mulai dari</span><b data-en="Rp4.5 million / boat">Rp4,5 jt / boat</b></span></span>
+    </button>
+    <button type="button" class="pk rv" data-pk="kabui" data-cat="half" data-name="Teluk Kabui &amp; Pasir Timbul">
+      <span class="ph"><img data-img="photo-1703769605314-502c031fe751" alt="Air hijau di antara tebing karst"></span>
+      <span class="pk-b"><span class="tag" data-en="Half day">Setengah hari</span>
+        <span class="pk-t">Teluk Kabui &amp; Pasir Timbul</span>
+        <span class="pk-m" data-en="± 1 hr from Waisai · up to 8 people">± 1 jam dari Waisai · maks. 8 orang</span>
+        <span class="pk-d" data-en="Glide through calm green water between karst cliffs, then stop at a sandbank when the tide is out.">Menyusuri air hijau yang tenang di antara tebing karst, lalu singgah di gosong pasir saat laut surut.</span>
+        <span class="pk-p"><span data-en="From">Mulai dari</span><b data-en="Rp3.5 million / boat">Rp3,5 jt / boat</b></span></span>
+    </button>
+    <button type="button" class="pk rv" data-pk="misool" data-cat="full" data-name="Misool">
+      <span class="ph"><img data-img="photo-1764097892730-41d940a3c63f" alt="Pulau hijau di laut toska"></span>
+      <span class="pk-b"><span class="tag blue" data-en="Custom route">Rute khusus</span>
+        <span class="pk-t">Misool</span>
+        <span class="pk-m" data-en="Further out, in the south · up to 8 people">Lebih jauh, di selatan · maks. 8 orang</span>
+        <span class="pk-d" data-en="Karst, lagoons and prehistoric rock art in the south. We plan the route and its length with you by chat.">Karst, laguna, dan seni cadas prasejarah di selatan. Rute dan lamanya disusun bersama Anda lewat chat.</span>
+        <span class="pk-p"><span data-en="Price">Harga</span><b data-en="By route">Sesuai rute</b></span></span>
+    </button>
+    <button type="button" class="pk rv" data-pk="transfer" data-cat="transfer" data-name="Transfer Sorong – Waisai">
+      <span class="ph"><img data-img="photo-1779296386025-08e9255afc08" alt="Speedboat melaju di laut biru jernih"></span>
+      <span class="pk-b"><span class="tag blue">Transfer</span>
+        <span class="pk-t">Transfer Sorong – Waisai</span>
+        <span class="pk-m" data-en="Timing by chat · up to 12 people">Jadwal lewat chat · maks. 12 orang</span>
+        <span class="pk-d" data-en="Picked up in Sorong and taken to Waisai on your own boat. Timing is arranged by chat.">Dijemput di Sorong dan diantar ke Waisai dengan boat sendiri. Jadwal diatur lewat chat.</span>
+        <span class="pk-p"><span data-en="From">Mulai dari</span><b data-en="Rp2.5 million / trip">Rp2,5 jt / trip</b></span></span>
+    </button>
+  </div>
+  <p class="fine rv" style="margin-top:16px" data-en="Prices are per boat, so a group can split the cost. The prices on this page are samples for the mockup.">Harga dihitung per boat, jadi biayanya bisa dibagi satu rombongan. Harga di halaman ini masih contoh untuk mockup.</p>
+</section>
+
+<!-- FACTS -->
+<section class="sec wrap" id="tentang">
+  <h2 class="rv" data-en="Three quarters of the world's coral species, one boat ride from Waisai.">Tiga perempat spesies karang dunia, satu perjalanan boat dari Waisai.</h2>
+  <p class="lead rv" data-en="Raja Ampat is called the heart of the Coral Triangle, and nearly all of it can only be reached by sea. From Waisai, Arborek is about 1 hour away, Piaynemo 2 hours, and Wayag close to 4.">Raja Ampat dijuluki jantung Segitiga Karang, dan hampir semua tempatnya hanya bisa dicapai lewat laut. Dari Waisai, Arborek sekitar 1 jam, Piaynemo 2 jam, dan Wayag hampir 4 jam.</p>
+  <div class="facts" id="facts">
+    <div class="fact"><b>75%+</b><span data-en="of the world's coral species live here">spesies karang dunia ada di sini</span></div>
+    <div class="fact"><b>1.615</b><span data-en="reef fish species recorded">spesies ikan karang tercatat</span></div>
+    <div class="fact"><b>2.000+</b><span data-en="reef manta rays in the population">individu pari manta karang</span></div>
+    <div class="fact"><b>2</b><span data-en="UNESCO titles held at once">gelar UNESCO sekaligus</span></div>
+  </div>
+  <div class="honors rv"><span class="tag blue">UNESCO Global Geopark 2023</span><span class="tag blue">UNESCO Biosphere Reserve 2025</span><span class="tag blue">NYT 52 Places to Go 2025</span><span class="tag blue">National Geographic Best of the World 2025</span></div>
+</section>
+
+<!-- FLEET -->
+<section class="sec wrap" id="armada">
+  <h2 class="rv" data-en="See the boat you will board before you reach the jetty.">Lihat boat yang akan Anda naiki sebelum tiba di dermaga.</h2>
+  <p class="lead rv" data-en="Each unit is shown with real photos, its capacity and its engine, so you can pick the one that fits your group and route.">Setiap unit tampil dengan foto asli, kapasitas, dan mesinnya, supaya Anda bisa memilih yang pas untuk rombongan dan rute Anda.</p>
+  <div class="kit rv"><span class="tag" data-en="Life jackets">Life jacket</span><span class="tag" data-en="Canopy">Kanopi</span><span class="tag" data-en="Snorkel gear">Alat snorkel</span></div>
+  <div class="rail" id="boats" style="margin-top:16px;gap:10px">
+    <article class="boat">
+      <div class="ph"><img data-img="photo-1771533679958-2e8cb675cabe" alt="Boat di perairan toska di antara pulau hijau"></div>
+      <div class="boat-b"><h3>Bintang Pasifik 01</h3><p data-en="For long routes such as Wayag.">Untuk rute jauh seperti Wayag.</p>
+        <dl class="spec"><div><dt data-en="Capacity">Kapasitas</dt><dd data-en="10 passengers">10 orang</dd></div><div><dt data-en="Engine">Mesin</dt><dd data-en="2 × 200 HP">2 × 200 PK</dd></div></dl>
+        <button class="btn" data-wa="Boat Bintang Pasifik 01" data-en="Ask about this boat">Tanya boat ini</button></div>
+    </article>
+    <article class="boat">
+      <div class="ph"><img data-img="photo-1715940094024-b704b7493be4" alt="Tamu di atas boat di perairan Raja Ampat"></div>
+      <div class="boat-b"><h3>Bintang Pasifik 02</h3><p data-en="For day trips to Piaynemo and Arborek.">Untuk trip harian ke Piaynemo dan Arborek.</p>
+        <dl class="spec"><div><dt data-en="Capacity">Kapasitas</dt><dd data-en="8 passengers">8 orang</dd></div><div><dt data-en="Engine">Mesin</dt><dd data-en="2 × 100 HP">2 × 100 PK</dd></div></dl>
+        <button class="btn" data-wa="Boat Bintang Pasifik 02" data-en="Ask about this boat">Tanya boat ini</button></div>
+    </article>
+    <article class="boat">
+      <div class="ph"><img data-img="photo-1570789210967-2cac24afeb00" alt="Boat di atas laut"></div>
+      <div class="boat-b"><h3>Bintang Pasifik 03</h3><p data-en="For larger groups and the Sorong–Waisai transfer.">Untuk rombongan besar dan transfer Sorong–Waisai.</p>
+        <dl class="spec"><div><dt data-en="Capacity">Kapasitas</dt><dd data-en="12 passengers">12 orang</dd></div><div><dt data-en="Engine">Mesin</dt><dd data-en="2 × 85 HP">2 × 85 PK</dd></div></dl>
+        <button class="btn" data-wa="Boat Bintang Pasifik 03" data-en="Ask about this boat">Tanya boat ini</button></div>
+    </article>
+  </div>
+</section>
+
+<!-- HOW TO BOOK -->
+<section class="sec wrap" id="cara">
+  <h2 class="rv" data-en="From browsing to a ready-to-send chat in under a minute.">Dari lihat-lihat sampai chat siap kirim, kurang dari satu menit.</h2>
+  <ol class="line steps" style="margin-top:20px">
+    <li class="rv"><span class="dot">1</span><div><b data-en="Choose a package">Pilih paket</b><p data-en="Compare routes, travel time and price per boat on one page.">Bandingkan rute, waktu tempuh, dan harga per boat dalam satu halaman.</p></div></li>
+    <li class="rv"><span class="dot">2</span><div><b data-en="Set date and group size">Isi tanggal dan jumlah penumpang</b><p data-en="Add your pick-up point: Waisai, Sorong, or your homestay.">Tambahkan titik jemput: Waisai, Sorong, atau homestay Anda.</p></div></li>
+    <li class="rv"><span class="dot">3</span><div><b data-en="WhatsApp opens, message filled in">WhatsApp terbuka, pesan sudah terisi</b><p data-en="Tap send. Availability and the final price come back by chat.">Tekan kirim. Ketersediaan dan harga akhir dijawab lewat chat.</p></div></li>
+  </ol>
+  <button class="go rv" data-wa style="margin-top:22px"><svg class="wa-ic"><use href="#wa"/></svg><span data-en="Write my message">Susun pesan saya</span></button>
+</section>
+
+<!-- SAFETY -->
+<section class="sec wrap" id="keselamatan">
+  <h2 class="rv" data-en="Home safe, with the reef left intact for the next guest.">Pulang dengan selamat, dan karangnya tetap utuh untuk tamu berikutnya.</h2>
+  <ul class="vows">
+    <li class="rv"><b data-en="Life jackets on every boat">Life jacket di setiap boat</b><span data-en="Part of the fleet's kit, along with a canopy and snorkel gear.">Bagian dari fasilitas armada, bersama kanopi dan alat snorkel.</span></li>
+    <li class="rv"><b data-en="No anchor is dropped on coral">Jangkar tidak dijatuhkan di karang</b><span data-en="The coral you see today is still there on your next visit.">Karang yang Anda lihat hari ini tetap ada untuk kunjungan berikutnya.</span></li>
+    <li class="rv"><b data-en="Rubbish comes back to shore with us">Sampah dibawa kembali ke darat</b><span data-en="We leave the islands and the sea the way we found them.">Pulau dan laut ditinggalkan seperti saat kita datang.</span></li>
+    <li class="rv"><b data-en="Travel info before you set off">Info perjalanan sebelum Anda berangkat</b><span data-en="Getting to Waisai, the environmental permit, the best season and what to pack are on one page.">Cara ke Waisai, tiket jasa lingkungan, musim terbaik, dan barang bawaan ada di satu halaman.</span></li>
+  </ul>
+  <p class="sasi rv" data-en="Raja Ampat keeps &lt;b&gt;sasi&lt;/b&gt;, a tradition of managing the sea by resting parts of it so they can recover.">Raja Ampat mengenal <b>sasi</b>, tradisi mengelola laut dengan mengistirahatkan sebagian wilayahnya agar pulih kembali.</p>
+</section>
+
+<!-- GALLERY -->
+<section class="sec wrap" id="galeri">
+  <h2 class="rv" data-en="What a day on the boat looks like.">Seperti inilah sehari di atas boat.</h2>
+  <div class="rail" id="shots" style="margin-top:16px">
+    <figure class="shot ph"><img data-img="photo-1771533679982-74c199b18030" alt="Pulau hijau dan boat di air toska"><figcaption>Piaynemo</figcaption></figure>
+    <figure class="shot ph"><img data-img="photo-1651871756929-09d7bde4e97d" alt="Terumbu karang dengan ikan"><figcaption>Snorkeling</figcaption></figure>
+    <figure class="shot ph"><img data-img="photo-1532007356923-2f7d881227c2" alt="Pari manta di dalam air"><figcaption>Manta</figcaption></figure>
+    <figure class="shot ph"><img data-img="photo-1723993046232-65b84b170117" alt="Boat di dekat tebing"><figcaption data-en="Karst cliffs">Tebing karst</figcaption></figure>
+    <figure class="shot ph"><img data-img="photo-1708705261234-605b15436541" alt="Boat bersandar dekat pantai"><figcaption data-en="Beach stop">Singgah di pantai</figcaption></figure>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section class="sec wrap" id="ulasan">
+  <div class="quote rv">
+    <h2 style="font-size:1rem;color:#a9bbd0;margin-bottom:14px" data-en="Guests who came home with stories.">Tamu yang pulang membawa cerita.</h2>
+    <blockquote data-en="“Booked from home over WhatsApp two weeks ahead. Clear price, no surprises at the jetty.”">“Pesan dari rumah lewat WhatsApp dua minggu sebelumnya. Harga jelas, tanpa kejutan di dermaga.”</blockquote>
+    <p data-en="Sample review. To be replaced by real guest reviews from Google Maps.">Contoh ulasan. Diganti ulasan asli tamu dari Google Maps.</p>
+    <div><a class="btn" href="#ulasan" data-en="Reviews on Google Maps ↗">Ulasan di Google Maps ↗</a><a class="btn" href="#ulasan" data-en="Reviews on TripAdvisor ↗">Ulasan di TripAdvisor ↗</a></div>
+  </div>
+</section>
+
+<!-- INFO + FAQ -->
+<section class="sec wrap" id="info">
+  <div class="two-col">
+    <div>
+      <h2 class="rv" data-en="What to know before you set off.">Yang perlu Anda tahu sebelum berangkat.</h2>
+      <dl class="know">
+        <div class="rv"><dt data-en="Getting to Waisai">Cara ke Waisai</dt><dd data-en="Fly to Sorong, then take the ferry to Waisai, about 2 hours, or book the Sorong–Waisai boat transfer.">Terbang ke Sorong, lalu naik feri ke Waisai sekitar 2 jam, atau pesan transfer boat Sorong–Waisai.</dd></div>
+        <div class="rv"><dt data-en="Environmental permit (PIN)">Tiket jasa lingkungan (PIN)</dt><dd data-en="The environmental service permit for visiting Raja Ampat. Ask us by chat how and where to get it.">Tiket jasa lingkungan untuk berkunjung ke Raja Ampat. Tanyakan cara dan tempat mengurusnya lewat chat.</dd></div>
+        <div class="rv"><dt data-en="Best season">Musim terbaik</dt><dd data-en="The sea is generally calmest from October to April. Ask us about your dates.">Laut umumnya paling tenang pada Oktober–April. Tanyakan kondisi untuk tanggal Anda.</dd></div>
+        <div class="rv"><dt data-en="What to bring">Barang bawaan</dt><dd data-en="Reef-safe sunscreen, a hat, a dry bag, a change of clothes, and cash for the villages.">Tabir surya ramah karang, topi, dry bag, baju ganti, dan uang tunai untuk di kampung.</dd></div>
+      </dl>
+    </div>
+    <div class="faq">
+      <h2 class="rv" data-en="Common questions.">Pertanyaan yang sering ditanyakan.</h2>
+      <div class="rv">
+        <details open><summary data-en="Is the price per person or per boat?">Harga dihitung per orang atau per boat?</summary><p data-en="Per boat. Each unit's capacity is listed under Fleet, so a group can split the cost.">Per boat. Kapasitas setiap unit tercantum di bagian Armada, jadi rombongan bisa membagi biayanya.</p></details>
+        <details><summary data-en="What does the price include?">Harga sudah termasuk apa saja?</summary><p data-en="What the price includes is confirmed by chat before you pay.">Rincian yang termasuk dalam harga dikonfirmasi lewat chat sebelum Anda membayar.</p></details>
+        <details><summary data-en="Where do you pick us up?">Di mana titik jemputnya?</summary><p data-en="Waisai or Sorong. For a pick-up at your homestay or resort, name the place in your WhatsApp message.">Waisai atau Sorong. Untuk jemputan di homestay atau resort, sebutkan lokasinya di pesan WhatsApp.</p></details>
+        <details><summary data-en="What if the weather turns bad?">Bagaimana jika cuaca buruk?</summary><p data-en="The sea sets the schedule. If conditions are unsafe, we talk through a new date or route on WhatsApp before departure.">Laut yang menentukan jadwal. Jika kondisinya tidak aman, pilihan jadwal atau rute dibicarakan lewat WhatsApp sebelum berangkat.</p></details>
+        <details><summary data-en="How do I pay?">Bagaimana cara pembayarannya?</summary><p data-en="There is no payment on this website. How you pay is agreed on WhatsApp.">Tidak ada pembayaran di website ini. Cara pembayaran disepakati lewat WhatsApp.</p></details>
+      </div>
+      <div class="ask rv">
+        <p class="lead" style="margin:0" data-en="Another question? Send it on WhatsApp, straight to the boat owner.">Ada pertanyaan lain? Kirim lewat WhatsApp, langsung ke pemilik boat.</p>
+        <button class="go" data-wa><svg class="wa-ic"><use href="#wa"/></svg><span data-en="Ask on WhatsApp">Tanya via WhatsApp</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDES -->
+<section class="sec wrap" id="blog">
+  <h2 class="rv" data-en="Plan your trip with our guides.">Rencanakan perjalanan dengan panduan kami.</h2>
+  <div class="posts">
+    <a class="post rv" href="#blog"><span class="ph"><img data-img="photo-1703769605314-18648cfc3428" alt=""></span><span><small data-en="Route guide">Panduan rute</small><b data-en="A speedboat trip to Wayag and Piaynemo">Trip ke Wayag dan Piaynemo dengan speedboat</b></span></a>
+    <a class="post rv" href="#blog"><span class="ph"><img data-img="photo-1549132734-353aad5e228c" alt=""></span><span><small data-en="Under the sea">Bawah laut</small><b data-en="Where to snorkel and see mantas in Raja Ampat">Spot snorkeling dan melihat manta di Raja Ampat</b></span></a>
+    <a class="post rv" href="#blog"><span class="ph"><img data-img="photo-1758782552293-bbc834452bf3" alt=""></span><span><small data-en="Budget">Biaya</small><b data-en="Getting to Raja Ampat and what a boat costs">Cara ke Raja Ampat dan estimasi biaya sewa boat</b></span></a>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="sec wrap">
+  <div class="cta rv">
+    <div class="bg ph"><img data-img="photo-1637308107080-82cf40953742" data-w="1800" alt=""></div>
+    <h2 data-en="Your dates set? Let's lock in the boat.">Tanggal sudah ada? Kunci boatnya sekarang.</h2>
+    <p data-en="Tell us the package, date and number of passengers. We'll reply with availability and the final price.">Sebutkan paket, tanggal, dan jumlah penumpang. Kami balas dengan ketersediaan dan harga akhir.</p>
+    <button class="go" data-wa><svg class="wa-ic"><use href="#wa"/></svg><span data-en="Book on WhatsApp">Pesan via WhatsApp</span></button>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap" id="kontak">
+  <div class="f-grid">
+    <div style="grid-column:1/-1;max-width:34ch"><a href="#top" class="logo">Bintang Pasifik<small>Boat R4 · Raja Ampat</small></a><p style="margin-top:12px" data-en="Speedboat charter for Raja Ampat, departing from Waisai.">Sewa speedboat wisata Raja Ampat, berangkat dari Waisai.</p></div>
+    <div><h4 data-en="Explore">Jelajahi</h4><ul><li><a href="#paket" data-en="Packages &amp; routes">Paket &amp; rute</a></li><li><a href="#armada" data-en="Fleet">Armada</a></li><li><a href="#destinasi" data-en="Destinations">Destinasi</a></li><li><a href="#galeri" data-en="Gallery">Galeri</a></li></ul></div>
+    <div><h4 data-en="Information">Informasi</h4><ul><li><a href="#ulasan" data-en="Reviews">Ulasan</a></li><li><a href="#info" data-en="Travel info &amp; FAQ">Info perjalanan &amp; FAQ</a></li><li><a href="#blog" data-en="Guides">Panduan</a></li><li><a href="#kontak" data-en="About &amp; contact">Tentang &amp; kontak</a></li></ul></div>
+    <div><h4 data-en="Pick-up point">Titik jemput</h4><p data-en="Waisai Jetty, Raja Ampat, Southwest Papua">Dermaga Waisai, Raja Ampat, Papua Barat Daya</p><p style="margin-top:8px">WhatsApp: <span data-en="[client number]">[nomor klien]</span></p></div>
+  </div>
+  <div class="f-end"><span>© 2027 Trip Bintang Pasifik Boat R4</span><span data-en="Design mockup, reference 3 · not the final website">Mockup desain, referensi 3 · bukan website final</span></div>
+</footer>
+
+<!-- Bottom tab bar (phones) -->
+<nav class="tabbar" aria-label="Navigasi bawah" data-aria-en="Bottom navigation">
+  <a href="#top" class="on" data-spy="beranda"><svg class="ic"><use href="#i-home"/></svg><span data-en="Home">Beranda</span></a>
+  <a href="#paket" data-spy="paket"><svg class="ic"><use href="#i-pin"/></svg><span data-en="Packages">Paket</span></a>
+  <button type="button" class="wa" data-wa aria-label="Pesan via WhatsApp" data-aria-en="Book on WhatsApp"><svg class="wa-ic"><use href="#wa"/></svg></button>
+  <a href="#armada" data-spy="armada"><svg class="ic"><use href="#i-boat"/></svg><span data-en="Fleet">Armada</span></a>
+  <a href="#info" data-spy="info"><svg class="ic"><use href="#i-info"/></svg><span data-en="Info">Info</span></a>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- Package detail sheet -->
+<aside class="sheet ps" id="ps" role="dialog" aria-modal="true" aria-labelledby="ps-title" data-lenis-prevent>
+  <button class="sheet-x" data-close aria-label="Tutup detail paket" data-aria-en="Close package details">×</button>
+  <div class="sheet-scroll">
+    <figure class="ph ps-img"><img id="ps-img" alt=""></figure>
+    <div class="ps-body">
+      <span id="ps-tag"></span>
+      <h3 id="ps-title"></h3>
+      <p class="ps-meta" id="ps-meta"></p>
+      <p id="ps-desc"></p>
+      <h4 data-en="Order of the trip">Urutan perjalanan</h4>
+      <ol class="line" id="ps-stops"></ol>
+      <p class="fine" data-en="Sample order for this mockup. The final schedule is confirmed by chat.">Urutan contoh untuk mockup ini. Jadwal akhir dikonfirmasi lewat chat.</p>
+    </div>
+  </div>
+  <div class="bar"><div><small id="ps-from"></small><b id="ps-price"></b></div><button class="go" id="ps-book"><svg class="wa-ic"><use href="#wa"/></svg><span id="ps-cta"></span></button></div>
+</aside>
+
+<!-- WhatsApp message preview sheet -->
+<aside class="sheet ms" id="ms" role="dialog" aria-modal="true" aria-label="Pratinjau pesan WhatsApp" data-aria-en="WhatsApp message preview" data-lenis-prevent>
+  <button class="sheet-x" data-close aria-label="Tutup pratinjau" data-aria-en="Close preview">×</button>
+  <div class="ms-top"><div><b>Trip Bintang Pasifik Boat R4</b><small data-en="Message preview">Pratinjau pesan</small></div></div>
+  <div class="chat"><div class="bub"><span id="msg"></span><time id="msg-time"></time></div></div>
+  <div class="ms-foot">
+    <p id="ms-help"></p>
+    <button class="go block" id="send"><svg class="wa-ic"><use href="#wa"/></svg><span data-en="Open WhatsApp">Buka WhatsApp</span></button>
+    <p class="demo" id="demo" data-en="Demo: on the live site this button opens WhatsApp to the client's number with this message already typed.">Demo: di website asli, tombol ini langsung membuka WhatsApp ke nomor klien dengan pesan ini sudah terketik.</p>
+  </div>
+</aside>
+
+<!-- GSAP 3.13.0 + ScrollTrigger, Lenis 1.3.4 — stored locally in ./vendor -->
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isStatic=/[?&]static\b/.test(location.search); /* add ?static to the URL to view without animation */
+const motion=!!(window.gsap&&window.ScrollTrigger&&window.Lenis)&&!reduce&&!isStatic;
+let lenis=null, lang='id';
+
+/* Photos: lighter copies on phones, then the full file, then Unsplash, then a plain block */
+const phone=matchMedia('(max-width: 700px)').matches;
+function loadImg(i,id){
+  const srcs=[...(phone?[`foto/m/${id}.jpg`]:[]),`foto/${id}.jpg`,`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${i.dataset.w||900}&q=70`];
+  let k=0; i.style.display='';
+  i.onerror=()=>{ k++; if(k<srcs.length) i.src=srcs[k]; else i.style.display='none'; };
+  i.src=srcs[0];
+}
+$$('img[data-img]').forEach(i=>{
+  if(i.hasAttribute('data-hero')) i.fetchPriority='high'; else { i.loading='lazy'; i.decoding='async'; }
+  loadImg(i,i.dataset.img);
+});
+
+/* Language: visible text and screen-reader labels */
+$$('[data-en]').forEach(el=>el.dataset.id=el.innerHTML);
+$$('[data-aria-en]').forEach(el=>el.dataset.ariaId=el.getAttribute('aria-label'));
+const FACTS=[[75,'%+'],[1615,''],[2000,'+'],[2,'']];
+const fmtNum=v=>Math.round(v).toLocaleString(lang==='en'?'en-US':'id-ID');
+function renderFacts(){ $$('.fact b').forEach((b,i)=>b.textContent=fmtNum(FACTS[i][0])+FACTS[i][1]); }
+function setLang(l){
+  lang=l; root.lang=l;
+  $$('[data-en]').forEach(el=>el.innerHTML=l==='en'?el.dataset.en:el.dataset.id);
+  $$('[data-aria-en]').forEach(el=>el.setAttribute('aria-label',l==='en'?el.dataset.ariaEn:el.dataset.ariaId));
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  renderFacts();
+  if(openKey) fillSheet(openKey);
+  if(motion) ScrollTrigger.refresh();
+}
+$$('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+
+/* Trip form */
+const org=$('#f-org'), tgl=$('#f-tgl'), sel=$('#f-paket');
+tgl.min=new Date().toISOString().slice(0,10);
+$$('[data-step]').forEach(b=>b.addEventListener('click',()=>org.value=Math.min(20,Math.max(1,+org.value+ +b.dataset.step))));
+$$('#f-jemput button').forEach(c=>c.addEventListener('click',()=>{$$('#f-jemput button').forEach(x=>x.classList.remove('on'));c.classList.add('on')}));
+
+/* Sheets */
+const scrim=$('#scrim'), ps=$('#ps'), ms=$('#ms');
+let openKey=null, lastFocus=null;
+function show(sheet){
+  lastFocus=document.activeElement;
+  [ps,ms].forEach(s=>s.classList.toggle('on',s===sheet));
+  scrim.classList.add('on'); if(lenis) lenis.stop();
+  $('.sheet-x',sheet).focus({preventScroll:true});
+}
+function hide(){
+  [ps,ms].forEach(s=>s.classList.remove('on')); scrim.classList.remove('on'); openKey=null;
+  if(lenis) lenis.start();
+  if(lastFocus&&lastFocus.focus) lastFocus.focus({preventScroll:true});
+}
+scrim.addEventListener('click',hide);
+$$('[data-close]').forEach(b=>b.addEventListener('click',hide));
+document.addEventListener('keydown',e=>e.key==='Escape'&&hide());
+
+/* Order of each trip, taken from the package descriptions (sample content) */
+const STOPS={
+  piaynemo:[['Waisai','Waisai'],['Titik pandang Piaynemo','Piaynemo viewpoint'],['Telaga Bintang','Telaga Bintang, the star lagoon'],['Snorkeling dalam perjalanan pulang','Snorkel stop on the way back'],['Waisai','Waisai']],
+  wayag:[['Waisai','Waisai'],['Wayag, ± 3,5–4 jam perjalanan','Wayag, ± 3.5–4 hours by boat'],['Puncak Wayag','Wayag summit'],['Waisai','Waisai']],
+  arborek:[['Waisai','Waisai'],['Kampung wisata Arborek','Arborek village'],['Snorkeling dari dermaga','Snorkeling off the jetty'],['Waisai','Waisai']],
+  kabui:[['Waisai','Waisai'],['Teluk Kabui','Kabui Bay'],['Pasir Timbul saat laut surut','Pasir Timbul sandbank at low tide'],['Waisai','Waisai']],
+  misool:[['Rute dan lamanya disusun bersama Anda lewat chat.','We plan the route and its length with you by chat.']],
+  transfer:[['Sorong','Sorong'],['Waisai','Waisai']]
+};
+function fillSheet(key){
+  const card=$(`.pk[data-pk="${key}"]`), en=lang==='en', L=en?1:0, stops=STOPS[key];
+  loadImg($('#ps-img'),$('img',card).dataset.img);
+  $('#ps-img').alt=$('img',card).alt;
+  $('#ps-tag').innerHTML=$('.tag',card).outerHTML;
+  $('#ps-title').textContent=$('.pk-t',card).textContent;
+  $('#ps-meta').textContent=$('.pk-m',card).textContent;
+  $('#ps-desc').textContent=$('.pk-d',card).textContent;
+  $('#ps-from').textContent=$('.pk-p span',card).textContent;
+  $('#ps-price').textContent=$('.pk-p b',card).textContent;
+  $('#ps-cta').textContent=key==='misool'?(en?'Ask the price':'Tanya harga'):(en?'Book package':'Pesan paket');
+  $('#ps-stops').innerHTML=stops.map((s,i)=>{
+    const first=i===0, last=i===stops.length-1&&stops.length>1;
+    const dot=stops.length===1?'<span class="dot">i</span>':first?`<span class="dot end">${en?'Start':'Mulai'}</span>`:last?`<span class="dot end">${en?'End':'Tiba'}</span>`:`<span class="dot">${i}</span>`;
+    return `<li>${dot}<div><b>${s[L]}</b></div></li>`;
+  }).join('');
+  $('#ps-book').dataset.name=card.dataset.name;
+}
+function openPackage(key){ openKey=key; fillSheet(key); $('.sheet-scroll',ps).scrollTop=0; show(ps); openKey=key; }
+$$('.pk').forEach(c=>c.addEventListener('click',e=>{e.preventDefault();openPackage(c.dataset.pk)}));
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>openPackage(b.dataset.open)));
+$('#ps-book').addEventListener('click',e=>{ const n=e.currentTarget.dataset.name; if([...sel.options].some(o=>o.value===n)) sel.value=n; openWA(n); });
+
+/* WhatsApp message: reads naturally with or without a date */
+function fmtDate(v){ return new Date(v+'T00:00').toLocaleDateString(lang==='en'?'en-GB':'id-ID',{day:'numeric',month:'long',year:'numeric'}); }
+function openWA(paket){
+  const raw=paket||sel.value, n=+org.value, has=!!tgl.value, d=has?fmtDate(tgl.value):'', en=lang==='en';
+  const isBoat=/^Boat /.test(raw), name=isBoat?raw.slice(5):raw;
+  const pick=$('#f-jemput .on').textContent;
+  const j=/^Homestay/.test(pick)?(en?"my homestay/resort (I'll send the name in chat)":'homestay/resort saya (namanya saya kirim di chat)'):pick;
+  $('#msg').innerHTML=en
+    ? `Hello Trip Bintang Pasifik Boat R4, `+(isBoat?`I'd like to book the boat <b>${name}</b>`:`I'm interested in the <b>${name}</b> package`)
+      +(has?` on <b>${d}</b>`:'')+` for <b>${n} ${n===1?'passenger':'passengers'}</b>.`+(has?'':" I haven't set a date yet.")+` Pick-up: ${j}. Please confirm availability.`
+    : `Halo Trip Bintang Pasifik Boat R4, `+(isBoat?`saya ingin memakai boat <b>${name}</b>`:`saya tertarik paket <b>${name}</b>`)
+      +(has?` untuk tanggal <b>${d}</b>`:'')+`, jumlah penumpang <b>${n} orang</b>.`+(has?'':' Tanggalnya belum saya tentukan.')+` Titik jemput: ${j}. Mohon info ketersediaan.`;
+  $('#ms-help').textContent=has
+    ? (en?'You can still edit this message in WhatsApp before sending it.':'Pesan ini masih bisa Anda ubah di WhatsApp sebelum dikirim.')
+    : (en?'No date yet. Close this preview to pick one, or write it in the chat.':'Tanggal belum diisi. Tutup pratinjau ini untuk memilihnya, atau tulis langsung di chat.');
+  $('#msg-time').textContent=new Date().toLocaleTimeString(en?'en-GB':'id-ID',{hour:'2-digit',minute:'2-digit'})+' ✓✓';
+  $('#demo').classList.remove('hit');
+  show(ms);
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-wa]'); if(b){ e.preventDefault(); openWA(b.dataset.wa); } });
+$('#trip').addEventListener('submit',e=>{e.preventDefault();openWA()});
+$('#send').addEventListener('click',()=>$('#demo').classList.add('hit'));
+
+/* Package filter */
+$$('.tab').forEach(t=>t.addEventListener('click',()=>{
+  $$('.tab').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  $$('.pk').forEach(k=>k.hidden=t.dataset.f!=='all'&&k.dataset.cat!==t.dataset.f);
+  if(motion){
+    gsap.fromTo($$('.pk').filter(k=>!k.hidden),{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.6,ease:'power4.out',stagger:.05,overwrite:true,clearProps:'transform'});
+    ScrollTrigger.refresh();
+  }
+}));
+
+/* Tab bar follows the section in view */
+if('IntersectionObserver' in window){
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
+    const id=e.target.id; $$('[data-spy]').forEach(a=>a.classList.toggle('on',a.dataset.spy===id));
+    $$('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id)); }),{rootMargin:'-45% 0px -50% 0px'});
+  ['beranda','paket','armada','info'].forEach(id=>{ const el=document.getElementById(id); if(el) spy.observe(el); });
+}
+
+/* ================= Motion: GSAP + ScrollTrigger, Lenis as the only smooth-scroll engine ================= */
+if(!motion){
+  root.classList.remove('pre');
+}else{
+  gsap.registerPlugin(ScrollTrigger);
+  root.classList.add('has-motion');
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  scrollTo(0,0);
+  const E='power4.out';
+
+  lenis=new Lenis({autoRaf:false,lerp:.09,wheelMultiplier:.9,anchors:{offset:-70}});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));
+  gsap.ticker.lagSmoothing(0);
+
+  /* Opening: the photo settles, the sheet rises over it, then its contents and the tab bar arrive */
+  const wide=innerWidth>=980;
+  const intro=gsap.timeline({defaults:{ease:E}});
+  intro.fromTo('.hero-photo img',{scale:1.2},{scale:1,duration:2.2,ease:'expo.out'},0);
+  if(!wide) intro.from('.hero-sheet',{y:70,duration:1.1},.1);
+  intro.from('.hero-copy>*',{y:22,autoAlpha:0,duration:.9,stagger:.08},.3)
+       .from(wide?'.trip':'.trip>*',{y:wide?40:18,autoAlpha:0,duration:.8,stagger:.05},.55)
+       .from('.tabbar',{yPercent:160,duration:1,clearProps:'transform'},.6)
+       .from('.top',{autoAlpha:0,duration:.8},.2);
+
+  /* Rails slide in from the side they scroll toward */
+  [['#destinasi .where','#destinasi .rail'],['#boats .boat','#boats'],['#shots .shot','#shots']].forEach(([items,tr])=>
+    gsap.from(items,{x:70,autoAlpha:0,duration:1,ease:E,stagger:.08,clearProps:'transform',scrollTrigger:{trigger:tr,start:'top 90%',once:true}}));
+
+  /* Facts: tiles arrive, numbers count up from zero */
+  $$('.fact b').forEach((b,i)=>b.textContent='0'+FACTS[i][1]);
+  gsap.timeline({scrollTrigger:{trigger:'#facts',start:'top 86%',once:true}})
+    .from('.fact',{y:30,autoAlpha:0,scale:.95,duration:.85,ease:E,stagger:.08})
+    .add(()=>$$('.fact b').forEach((b,i)=>{ const o={v:0};
+      gsap.to(o,{v:FACTS[i][0],duration:1.6,ease:'power3.out',onUpdate(){b.textContent=fmtNum(o.v)+FACTS[i][1]}}); }),.1);
+
+  /* Everything else rises in, staggered when several arrive together */
+  gsap.set('.rv',{y:'+=30',autoAlpha:0});
+  ScrollTrigger.batch('.rv',{start:'top 90%',once:true,
+    onEnter:els=>gsap.to(els,{y:'-=30',autoAlpha:1,duration:.9,ease:E,stagger:.07,overwrite:true,clearProps:'transform'})});
+
+  /* Quiet depth in the closing banner */
+  gsap.set('.cta .bg img',{scale:1.18});
+  gsap.fromTo('.cta .bg img',{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:'.cta',start:'top bottom',end:'bottom top',scrub:1}});
+
+  root.classList.remove('pre');
+  const settle=()=>ScrollTrigger.refresh();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(settle);
+  addEventListener('load',settle);
+}
+</script>
+</body>
+</html>
