@@ -348,6 +348,41 @@ html.has-motion .hero-bg{top:-12%}
   .mbar .btn{flex:1}
   details p{padding-right:0}
 }
+
+/* ---------- Phone first: thumb-sized targets, readable labels, lighter cards, bottom-sheet preview ---------- */
+@media (max-width:640px){
+  .hero{min-height:calc(100svh - 110px)}
+  .hero .wrap{padding-top:44px}
+  .hero-note{align-items:flex-start;line-height:1.4}.hero-note .dot{margin-top:6px}
+  .lang button{min-width:44px;min-height:40px;padding:8px 12px}
+  .burger{width:46px;height:46px}
+  .links a{padding:15px 0;font-size:1rem}
+  .eyebrow{font-size:.78rem}
+  .tag{font-size:.75rem}
+  .field>span,.price small,.specs small,.check small,.mosaic figcaption{font-size:.75rem}
+  .badges div{font-size:.8rem;padding:16px 14px 18px 0}
+  .card .ph{aspect-ratio:16/9}
+  .card-body{padding:18px;gap:10px}
+  .card-foot .btn{padding:13px 20px;font-size:.92rem}
+  .chip{padding:11px 16px}
+  #filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;width:calc(100% + 32px);margin-inline:-16px;padding-inline:16px}
+  #filter::-webkit-scrollbar{display:none}
+  #filter .chip{flex:none}
+  .head{margin-bottom:26px}
+  .boat-body{padding:20px}
+  .specs{gap:10px}
+  summary{padding:18px 0;min-height:58px}
+  footer ul{gap:0}
+  footer li a{display:block;padding:11px 0}
+  .socials a{width:46px;height:46px}
+  .rev-links .btn{width:100%}
+  .cta-box{border-radius:24px}
+  .cta-box .btn{width:100%}
+  .modal{place-items:end center;padding:0}
+  .sheet{width:100%;border-radius:26px 26px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .mbjs .mbar{transform:translateY(115%);transition:transform .45s cubic-bezier(.19,1,.22,1)}
+  .mbjs .mbar.on{transform:none}
+}
 </style>
 </head>
 <body>
@@ -877,14 +912,16 @@ function split(el){
 
 /* Sample photos (Unsplash), stored in ./foto — replaced by the client's own photos later.
    If the local file is missing, fall back to Unsplash, then to the gradient placeholder. */
+const phone=matchMedia('(max-width: 700px)').matches; /* phones get the lighter copies in ./foto/m */
 $$('img[data-img]').forEach(i=>{
-  i.loading='lazy';
-  i.onerror=()=>{
-    if(i.dataset.fb){i.remove();return}
-    i.dataset.fb=1;
-    i.src=`https://images.unsplash.com/${i.dataset.img}?auto=format&fit=crop&w=${i.dataset.w||900}&q=70`;
-  };
-  i.src=`foto/${i.dataset.img}.jpg`;
+  const id=i.dataset.img, hero=!!i.closest('.hero-bg');
+  if(hero) i.fetchPriority='high'; else i.loading='lazy';
+  i.decoding='async';
+  const srcs=[...(phone?[`foto/m/${id}.jpg`]:[]),`foto/${id}.jpg`,
+    `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${i.dataset.w||900}&q=70`];
+  let k=0;
+  i.onerror=()=>{ k++; if(k<srcs.length) i.src=srcs[k]; else i.style.display='none'; };
+  i.src=srcs[0];
 });
 
 /* Language toggle */
@@ -897,6 +934,12 @@ function setLang(l){
   if(motion) ScrollTrigger.refresh();
 }
 $$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* Phone: the bottom bar appears once the hero buttons are out of view, so the action is never doubled */
+if('IntersectionObserver' in window){
+  root.classList.add('mbjs');
+  new IntersectionObserver(es=>$('.mbar').classList.toggle('on',!es[0].isIntersecting)).observe($('.hero-cta'));
+}
 
 /* Mobile menu */
 $('#burger').onclick=()=>$('#links').classList.toggle('open');

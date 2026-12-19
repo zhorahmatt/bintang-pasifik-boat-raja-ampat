@@ -326,6 +326,39 @@ html.has-motion.fine .cur{display:grid}
   .mega{font-size:20.5vw;white-space:normal;line-height:.82}
   .nav{gap:14px}.logo{font-size:.8rem}
   .mega .mw{display:block}
+
+  /* Phone first: thumb-sized targets, readable labels, primary action full width */
+  .mono{font-size:.76rem}
+  .logo{display:inline-flex;align-items:center;min-height:44px}
+  .lang{gap:0;align-items:center}
+  .lang button{min-width:38px;min-height:44px;padding:0 6px}
+  .menu-b{min-height:44px;padding:0 0 0 10px}
+  .go{min-height:50px}
+  .hero-cta{gap:10px 26px}
+  .hero-cta .go{width:100%;justify-content:center}
+  .tx{min-height:44px}
+  .tabs{gap:22px;overflow-x:auto;scrollbar-width:none;max-width:100vw;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none;padding:13px 0}
+  .rt-body .go,.dest-end .go,.f-cta .go{width:100%;justify-content:center}
+  .dest-end .go{align-self:stretch!important}
+  .madlib{line-height:1.5}
+  select.ml,input.ml{min-height:46px}
+  .num{gap:.3em}
+  .num button{width:42px;height:42px;font-size:1.25rem}
+  .f-grid li{padding:0}
+  .f-grid li a{display:block;padding:11px 0}
+  .q-meta div{gap:0 28px}
+  .bar{gap:16px}
+  .bar>span:last-child{text-align:right}
+  .hero-in{padding-bottom:22px}
+  .mocktag{position:absolute;writing-mode:horizontal-tb;top:66px;right:auto;left:var(--pad);transform:none;padding:5px 8px;font-size:.6rem;border:0}
+  .mocktag .long{display:none}
+}
+.hint-scroll{display:none}
+@media (min-width:900px){
+  html.has-motion .hint-scroll{display:block}
+  html.has-motion .hint-swipe{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
@@ -336,7 +369,7 @@ html.has-motion.fine .cur{display:grid}
 
 <div class="loader" aria-hidden="true"><div class="ld-in"><span class="mono">Bintang Pasifik · Boat R4<br>Waisai, Raja Ampat</span><span class="ld-n" id="ldn">000</span><span class="mono" style="text-align:right">0°25′S<br>130°49′E</span></div></div>
 <div class="cur mono" aria-hidden="true"><span id="curl"></span></div>
-<div class="mocktag mono" data-en="Mockup · Ref 2 — sample photos, prices &amp; review">Mockup · Ref 2 — foto, harga &amp; ulasan contoh</div>
+<div class="mocktag mono" data-en="Mockup · Ref 2&lt;span class=&quot;long&quot;&gt; — sample photos, prices &amp;amp; review&lt;/span&gt;">Mockup · Ref 2<span class="long"> — foto, harga &amp; ulasan contoh</span></div>
 
 <header class="nav">
   <a href="#top" class="logo">Bintang Pasifik<sup>R4</sup></a>
@@ -521,7 +554,8 @@ html.has-motion.fine .cur{display:grid}
     <div class="dest-head">
       <div class="bar mono"><span data-en="(03) Destinations">(03) Destinasi</span><span id="dcount">01 / 05</span></div>
       <h2 class="h" data-split data-en="Five places you came all this way for.">Lima tempat yang membuat Anda datang sejauh ini.</h2>
-      <p class="mono mute hint" data-en="Keep scrolling →">Terus gulir →</p>
+      <p class="mono mute hint hint-swipe" data-en="Swipe sideways →">Geser ke samping →</p>
+      <p class="mono mute hint hint-scroll" data-en="Keep scrolling →">Terus gulir →</p>
     </div>
     <div class="dest-track">
       <article class="dp"><figure class="ph"><img data-img="photo-1703769605297-cc74106244d9" alt="Laguna Wayag dikelilingi bukit karst"></figure>
@@ -730,11 +764,17 @@ const motion=!!(window.gsap&&window.ScrollTrigger&&window.Lenis)&&!reduce&&!/[?&
 let lenis=null, lang='id', manTween=null;
 
 /* ---------- Photos: ./foto first, Unsplash as fallback, plain colour block last ---------- */
+const phone=matchMedia('(max-width: 700px)').matches; /* phones get the lighter copies in ./foto/m */
 $$('img[data-img]').forEach(i=>{
-  if(!i.hasAttribute('data-eager')) i.loading='lazy';
-  i.onerror=()=>{ if(i.dataset.fb){i.remove();return} i.dataset.fb=1;
-    i.src=`https://images.unsplash.com/${i.dataset.img}?auto=format&fit=crop&w=${i.dataset.w||900}&q=70`; };
-  i.src=`foto/${i.dataset.img}.jpg`;
+  const id=i.dataset.img;
+  if(i.closest('.peek')&&!fine) return; /* the hover preview is mouse-only: don't download it on touch devices */
+  if(i.hasAttribute('data-eager')) i.fetchPriority='high'; else i.loading='lazy';
+  i.decoding='async';
+  const srcs=[...(phone?[`foto/m/${id}.jpg`]:[]),`foto/${id}.jpg`,
+    `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${i.dataset.w||900}&q=70`];
+  let k=0;
+  i.onerror=()=>{ k++; if(k<srcs.length) i.src=srcs[k]; else i.style.display='none'; };
+  i.src=srcs[0];
 });
 
 /* ---------- Split text into masked words (accessible name stays on the parent) ---------- */
